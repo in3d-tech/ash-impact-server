@@ -1,0 +1,179 @@
+﻿ASH IMPACT  |  NESOI COURSE DEMO
+Example - Psychological First Aid Interactive Video Demo
+Scenario Sarah and her baby at a Jewish community support center after a synagogue attack
+Create a short English training video for the ASH Impact Mental Health Intervention course on Nesoi. The learner steps into the helper’s role, pauses before each next intervention, chooses a response, then watches the modeled response. Demo target: Thursday 15 October 2026.
+Format Approximately 5–6 minutes of video, excluding learner response time. Nine decision pauses. This is a proposed production brief; Nesoi implementation capabilities have not been verified.
+Clinical framing
+Use the attached Course 1 Full Guide as the governing source. Module 6 Immediate Intervention Execution supplies the intervention structure: Cognitive Communication, Challenge and Control, Commitment, and Continuity from the MAASÉ / Six Cs model. Demonstrate these alongside the module’s C-REP and physical regulation tools. Module 3 supplies symptom-to-intervention mapping; Module 4 supplies assessment and anchors; Module 7 supplies reassessment and follow-up.
+The course includes C-REP: Connect with Empathy, Reframe, Empower to create control, and Psychoeducation. Show these through the dialogue: make contact, explain the stress response without shame, support a chosen caregiving action, and provide concise information. Use cognitive communication and continuity as tools within the overall process.
+Characters and setting
+Helper: Ayelet’s avatar or a fictional trained responder named Eddie. Use Eddie throughout this draft. Mother: Sarah. Baby: Mia, approximately six months. Names and ages are fictional production choices.
+A quiet corner of a safe center where the Jewish community has set up a support center. Sarah sits holding her baby, Mia. Sarah has rapid breathing, a racing heart, intermittent trembling and difficulty maintaining a comfortable hold. She is distressed but able to respond in short phrases. A nurse and a support worker are nearby.
+Known scenario facts: Sarah and her baby were on the street when an attack occurred at a nearby synagogue. She ran into a building with her baby. A first responder later guided them to the support center. Attack details and the wider security situation remain unknown. The support center team has confirmed this room is currently designated for shelter and assistance.
+Direction for the video team
+Begin inside the Jewish community support center; do not depict the attack. Use natural English, restrained acting, a calm voice and medium close shots at seated eye level. Keep Sarah and her baby visible across the sequence. No graphic imagery, gunfire effects, dramatic music or diagnostic labels. Improvement is modest: Sarah remains shaken but begins to choose and act.
+The baby is held normally with age-appropriate head support and a clear airway. Never stage breath restriction, vigorous rocking, tight squeezing or unsafe handling.
+________________
+
+
+Scenes 1 and 2
+Scene 1 Establish contact and commitment
+Visual Medium shot: Eddie enters, observes briefly, then approaches without touching Sarah. Sarah holds her baby close. Freeze before Eddie’s opening line. Clip target: 25 seconds.
+PAUSE 1 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt You are approaching a distressed mother holding her baby. What do you say first?
+A. Tell me exactly what happened at the synagogue.
+B. Hi, I’m Eddie. I’m part of the support team here. May I sit with you? What’s your name?
+C. You need to calm down so your baby does not get upset.
+Producer answer key B. Introduce yourself, seek permission and establish contact before asking about the event.
+Eddie “Hi, I’m Eddie. I’m part of the support team here. May I sit with you? What’s your name?”
+Sarah “Sarah. I… I can’t stop shaking.”
+Eddie “Sarah, I’ll stay with you while we work out the next step. What’s your baby’s name?”
+Sarah “Mia.”
+Teaching focus MAASÉ Cognitive Communication and Commitment; C-REP Connect with Empathy. Names and the current setting establish orientation. Promise support for a period the helper can actually provide.
+Scene 2 Attend to immediate physical needs
+Visual Sarah’s breath catches. Her arms look tired, but Mia remains securely supported. Freeze before Eddie responds. Clip target: 40 seconds.
+Sarah “My heart is racing. I can’t get enough air. My arms are shaking.”
+PAUSE 2 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt What needs attention before you assume these symptoms are caused by stress?
+A. Immediate medical needs and whether Sarah can safely hold Mia.
+B. A full description of Sarah’s feelings during the attack.
+C. Reassuring Sarah that the symptoms are definitely harmless.
+Producer answer key A. Breathing difficulty needs medical attention; also support the baby’s immediate safety. Do not diagnose panic from appearance alone.
+Eddie “I hear you’re having trouble breathing. I’m asking the nurse to check you now. Are you or Mia hurt?”
+Sarah “I don’t think so.”
+Eddie “Would you like help supporting Mia while we get you comfortable?”
+Sarah “I want to keep holding her.”
+Action Eddie helps Sarah sit supported, with her agreement; a trained adult stays within reach. The nurse assesses Sarah and her baby. On-screen transition: “After assessment, the nurse confirms they can continue here and remains available.” Do not portray a brief question as a medical clearance.
+Alternative pathway If there is severe or worsening breathlessness, chest pain, fainting, injury, or inability to hold the baby safely, show urgent medical care and practical child support instead of continuing this pathway.
+________________
+
+
+Scenes 3 and 4
+Scene 3 Orient and support a manageable breath
+Visual After the medical check, Sarah is still trembling. Eddie sits at her level, leaving personal space. Freeze before guidance. Clip target: 35 seconds.
+PAUSE 3 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt Which instruction offers a small, manageable first step?
+A. Close your eyes and take ten very deep breaths.
+B. Try to remember every detail of what happened.
+C. Feel the chair supporting you and your feet on the floor. If it feels comfortable, try one gentle breath with me.
+Producer answer key C. Use a simple present-moment cue and offer breathing support without forcing it.
+Eddie “You’re in the support center set up by the Jewish community. The team is here with us. Feel the chair supporting you and your feet on the floor. If it feels comfortable, let’s try one gentle breath. Breathe in easily… and let it out slowly.”
+Action Allow two unhurried breaths. Keep eyes open if preferred. No breath holds, forced deep inhalation or paper bag. If focusing on breathing increases distress, stop and return to the chair, floor and present surroundings.
+Sarah “A little easier. I’m still shaking.”
+Eddie “We can take this one step at a time.”
+Teaching focus Pacing and leading through voice, posture, expression and appropriate proximity. Acknowledge Sarah’s pace, then gradually make your own voice steadier and slower. Do not copy rapid breathing. Regulation should make the next small action more manageable.
+Scene 4 Give brief psychoeducation and normalize
+Visual Sarah glances down at her trembling hand. Freeze before Eddie explains. Clip target: 25 seconds.
+Sarah “Why is my body still doing this? Is something wrong with me?”
+PAUSE 4 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt How can you explain the reaction without dismissing it or making a diagnosis?
+A. After something frightening, the body can stay on alert. A racing heart and shaking can happen, and we’ll keep checking what you need.
+B. It is just anxiety. There is nothing wrong with you.
+C. This means you have developed PTSD.
+Producer answer key A. Give a brief, tentative explanation. Normalize possible stress reactions while preserving medical reassessment when needed.
+Eddie “After something frightening, the body can stay on alert. A racing heart and shaking can happen. We’ll keep checking what you need. You don’t have to stop shaking before we take the next small step.”
+Sarah “Okay.”
+Teaching focus C-REP Reframe and Psychoeducation: help Sarah understand the reaction without shame or minimization. Keep the explanation short; avoid a lecture about the brain or guarantees of recovery.
+________________
+
+
+Scenes 5 and 6
+Scene 5 Restore agency through caring for the baby
+Visual Mia fusses. Sarah looks down, uncertain. Freeze before Eddie responds. Clip target: 35 seconds.
+Sarah “I don’t know if I can take care of her like this.”
+PAUSE 5 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt How can you support Sarah’s ability to act without taking over?
+A. Take the baby from Sarah without asking.
+B. Offer one familiar caregiving action that Sarah chooses and can manage.
+C. Tell Sarah that she must stop shaking for the baby’s sake.
+Producer answer key B. A manageable, chosen task supports control and self-efficacy. Provide practical help if the task is too much.
+Eddie “What usually helps Mia when she fusses—hearing your voice, or a gentle cuddle?”
+Sarah “My voice. I usually sing to her.”
+Eddie “Would you like to hold her comfortably against you and try that? I can help if you need me.”
+Sarah to Mia “Mummy’s here… I’m here.”
+Action Sarah supports Mia’s head as needed, keeps her airway clear and hums softly. Mia may remain unsettled; success is Sarah attempting a manageable action, not the baby immediately becoming quiet.
+Eddie “You noticed what she needed and responded, even while you were shaking.”
+Teaching focus MAASÉ Challenge and Control; C-REP Empower: a chosen, achievable action restores functional continuity in Sarah’s parenting role. Support the baby’s actual needs throughout.
+Scene 6 Ask concrete questions and establish a sequence
+Visual Sarah is better able to answer. Freeze before Eddie’s next question. Clip target: 35 seconds.
+PAUSE 6 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt Which question supports thinking and continuity without demanding a detailed retelling?
+A. What was the most horrifying moment?
+B. Why did you not run somewhere else?
+C. We only need a few practical facts. Where were you just before you went into the building?
+Producer answer key C. Ask one brief factual question at a time. Accept uncertainty and do not ask for graphic details or invent missing memories.
+Eddie “We only need a few practical facts, if you’re comfortable. Where were you just before you went into the building?”
+Sarah “On the street, near the synagogue.”
+Eddie “What did you do next to get Mia out of the street?”
+Sarah “I ran into a building with her.”
+Eddie “And who helped you come here?”
+Sarah “A first responder. He showed us where to go.”
+Direction Allow time between questions. If Sarah says “I don’t remember” or becomes more distressed, accept that, stop the sequence and return to immediate support.
+________________
+
+
+Scenes 7 and 8
+Scene 7 Summarize what is known and locate the present
+Visual Maintain the same quiet shot; do not insert flashbacks of the attack. Freeze before the summary. Clip target: 30 seconds.
+PAUSE 7 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt What belongs in a short summary of the sequence?
+A. The facts Sarah gave, her protective actions, and where the family is now.
+B. Details of the attack that you assume probably happened.
+C. A promise that the danger everywhere is over.
+Producer answer key A. Organize known facts and the current situation. Invite correction; do not fill memory gaps or claim the wider threat has ended.
+Eddie “You were on the street near the synagogue. You took Mia into a building. A first responder helped you come here. Now you’re together in this room with the support team. Have I got that right?”
+Sarah “Yes. That’s what happened.”
+Eddie “You took steps to protect your baby. We don’t yet know everything about what happened outside. Right now, the next step is getting you support here.”
+Teaching focus MAASÉ Continuity: organize the known facts into before, then, now and next. Identify Sarah’s protective actions and locate the present. Keep the sequence short and factual, within immediate intervention.
+Scene 8 Build a concrete plan together
+Visual Sarah looks toward the exit. Freeze before Eddie begins planning. Clip target: 45 seconds.
+Sarah “What do I do now? I don’t think I can go home alone.”
+PAUSE 8 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt Which response supports a realistic next step?
+A. You are calmer now, so you can go home.
+B. Let’s choose someone to contact and arrange a supported next step before you leave.
+C. Try not to think about it for the rest of the day.
+Producer answer key B. Co-create a plan for people, a suitable destination and transport. Do not assume home or travel routes are safe.
+Eddie “Before we plan, how is your breathing now? Is holding Mia more manageable?”
+Sarah “Easier. I’m still shaky, but I can hold her.”
+Eddie “Who could be with you and Mia today?”
+Sarah “My sister, Leah.”
+Eddie “Would you like to call her yourself, or shall we do it together?”
+Sarah “Together.”
+Eddie “If the response team confirms travel is possible, would you prefer to stay with her?”
+Sarah “Yes.”
+Eddie “First we’ll call Leah. Then the team will check the travel arrangements. You and Mia can wait here with support while we organize that. Does that work for you?”
+Sarah “Yes. I can do that.”
+Action Show Sarah making the call with Eddie beside her. She need not leave during the scene. If Leah is unavailable or travel is restricted, the support worker arranges continued shelter and another support contact.
+Scene 9 and implementation
+Scene 9 Check understanding and hand over support
+Visual A support worker, Dana, joins after Sarah agrees. Sarah remains visibly shaken but can engage. Freeze before Eddie’s closing question. Clip target: 30 seconds.
+PAUSE 9 Freeze before the helper speaks. Show the prompt and choices below.
+Learner prompt Before ending your contact, what should you check?
+A. Whether Sarah promises she will never feel frightened again.
+B. Whether she can give a detailed account of the attack.
+C. Whether she understands the next step and knows who will stay available.
+Producer answer key C. Check the plan in Sarah’s own words and make a direct handoff. Commitment continues through a reliable transition.
+Eddie “Just so I know we have made the plan clear, what will happen next?”
+Sarah “We’ve called Leah. We’ll wait here until the team checks how we can get to her.”
+Eddie “Yes. This is Dana. She’ll stay available while that is arranged. If breathing becomes difficult again or you feel worse, tell Dana or the nurse straight away.”
+Dana “Sarah, I’m here. Let’s check what you and Mia need while you wait.”
+Action Before departure, Dana supplies the support center’s actual contact details and available follow-up arrangements. Keep these editable until the production setting is confirmed. Do not invent a phone number or promise an unavailable service.
+Dana “Before you leave, we’ll write down who you can contact if you need more support. If the distress keeps you from sleeping, managing daily tasks or caring for Mia over the next few days, contact that service sooner.”
+Closing shot End on Sarah responding to Mia, with Dana present. Do not end with Sarah completely symptom-free or walking out alone.
+________________
+
+
+Interactive production requirements
+Deliver each scene as a separate clean clip, with scene IDs S01–S09 and pause IDs P01–P09. For scenes 2, 4, 5 and 8, play Sarah’s lead-in line before pausing. For the other scenes, pause after the visual setup and before Eddie speaks. Never reveal the modeled line or teaching label before the learner responds.
+At each pause, hold a still frame and silence dialogue. First display: “What would you say or do next? What is your immediate goal?” Then show the scene-specific learner prompt. Give the learner time to formulate an answer in their own words. Offer “Show response options” and “Watch the example” controls. Do not auto-advance or use a countdown. The three choices are an optional scaffold; randomize their order if supported and keep the answer key aligned.
+After a choice, show one brief explanation. Use the answer-key rationale for a helpful choice. For a less helpful choice, identify the problem without shaming the learner and allow a retry or “Watch the example.” Resume the same modeled scene after the learner continues. This demo uses a common modeled pathway, not separate filmed outcome branches.
+If free text is available, add an optional “What would you say in your own words?” field before showing choices. Do not imply automated evaluation or voice interaction unless Nesoi confirms support. If branching is unavailable, use a question between clips followed by the modeled response.
+Keep prompts and choices in the interactive layer; supply a separate timed pause list if only one video file can be accepted. Provide English captions, clean audio and enough screen time for reading. Pause questions are learning prompts, not part of Eddie’s dialogue.
+Closing reflection
+Ask: “Which action helped Sarah regain a sense of control? What would you change if she could not answer questions yet? What facts did Eddie know, and what did he avoid assuming?”
+Sources for clinical framing
+Primary course source: Mental Health Intervention Course 1 Full Guide Hebrew RTL, attached 13 October 2026. Module 3 maps physical activation to grounding and pacing, cognitive confusion to cognitive communication and continuity, behavioral difficulty to challenge and control, and relational needs to connection and commitment. Module 4 supports assessment and anchors; Module 5 defines the interventionist role; Module 6 supplies MAASÉ / Six Cs, C-REP, regulation and the next step; Module 7 supplies reassessment and follow-up.
+NCTSN and National Center for PTSD, Psychological First Aid Field Operations Guide, second edition: https://www.nctsn.org/sites/default/files/resources/pfa_field_operations_guide.pdf
+The course document governs the teaching structure. The PFA guide supports general medical escalation, stabilization and practical assistance. The dialogue and character details are newly drafted fictional production material, not quotations from the curriculum.
+Production script  |
