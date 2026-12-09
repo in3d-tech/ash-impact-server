@@ -1,0 +1,137 @@
+{
+  "brand": {
+    "name": "Ash Impact",
+    "wordmark": "ASH IMPACT",
+    "descriptor": "Crisis management | Trauma & Resilience",
+    "tagline": "Ride the storm. Grow fierce.",
+    "taglineHighlight": "fierce."
+  },
+  "nav": {
+    "services": "Services",
+    "courses": "Courses",
+    "cta": "Request a consultation",
+    "signIn": "Sign in",
+    "menuOpen": "Open navigation menu",
+    "collaborations": "Collaborations"
+  },
+  "hero": {
+    "eyebrow": "Crisis management | Trauma & Resilience",
+    "subheadline": "A crisis-response team that comes to you—combining on-site specialists, live consultation, and AI-powered resilience training for communities and organizations.",
+    "primaryCta": "Request a consultation",
+    "secondaryCta": "Explore courses",
+    "videoFallbackLabel": "Ambient storm motion background"
+  },
+  "stats": {
+    "heading": "Built for the moments that define a community",
+    "placeholderBadge": "[placeholder]",
+    "placeholderNote": "Verified impact metrics will be published here soon.",
+    "communities": "Communities & organizations supported",
+    "professionals": "Responders & helpers trained",
+    "countries": "Regions reached",
+    "window": "Critical first-response window"
+  },
+  "deploy": {
+    "eyebrow": "How we deploy",
+    "heading": "People on the ground. Technology that scales practice.",
+    "intro": "Every crisis unfolds differently. We combine a deployable delegation of trauma and resilience specialists with digital tools and AI-avatar simulations so teams can act with steadiness.",
+    "cta": "Plan your deployment",
+    "modes": [
+      {
+        "id": "onsite",
+        "title": "On-site delegation",
+        "shortTitle": "On-site team",
+        "summary": "A multidisciplinary team of professionals that deploys directly to your community, municipality, school, or organization during and after crisis.",
+        "highlights": [
+          "Direct psychosocial support on the ground",
+          "Leadership & crisis-team accompaniment",
+          "Tailored to local culture and urgent needs"
+        ]
+      },
+      {
+        "id": "zoom",
+        "title": "Zoom consultation",
+        "shortTitle": "Zoom consultation",
+        "summary": "Rapid remote consultation for decision-makers, HR leaders, educators, NGOs, and response coordinators anywhere in the world.",
+        "highlights": [
+          "Immediate stabilization & action planning",
+          "Ongoing guidance for leadership and staff",
+          "Accessible across borders and time zones"
+        ]
+      },
+      {
+        "id": "tech",
+        "title": "Technology tools",
+        "shortTitle": "Tech tools",
+        "summary": "Practical digital tools that help communities and organizations coordinate trauma-informed response and sustain resilience beyond the first 72 hours.",
+        "highlights": [
+          "Structured response protocols & check-ins",
+          "Scalable support for distributed teams",
+          "Built to complement human care"
+        ]
+      },
+      {
+        "id": "ai-courses",
+        "title": "AI-based digital courses & simulations",
+        "shortTitle": "AI courses & sims",
+        "summary": "Self-paced online training paired with realistic AI-avatar simulations, immediate feedback, and repeated practice until true competence.",
+        "highlights": [
+          "Interactive AI-avatar crisis scenarios",
+          "Immediate, actionable clinical feedback",
+          "Repeat practice safely until confident"
+        ]
+      }
+    ]
+  },
+  "audiences": {
+    "heading": "Who we stand beside",
+    "intro": "We support the people holding communities and organizations together before, during, and after crisis.",
+    "items": [
+      "Communities & municipalities",
+      "NGOs & humanitarian teams",
+      "Schools & educators",
+      "First responders & security teams",
+      "Employers & HR leaders",
+      "Volunteers",
+      "Mental-health professionals"
+    ]
+  },
+  "coursesSection": {
+    "eyebrow": "Digital Learning & AI Simulations",
+    "heading": "Train before the storm. Practice until steady.",
+    "intro": "Self-paced online courses built around realistic scenarios and AI-avatar simulations—so learners practice real conversations, receive immediate feedback, and build lasting competence."
+  },
+  "partnerIn3d": {
+    "eyebrow": "Technology partner",
+    "title": "in3D — technology collaboration partner",
+    "leader": "Nathanael Reicher, CEO, in3D",
+    "description": "We collaborate with in3D on immersive technology for crisis-readiness training.",
+    "logoPlaceholder": "Partner logo slot"
+  },
+  "collaborations": {
+    "eyebrow": "Work & collaborations",
+    "heading": "Work & collaborations",
+    "subtitle": "Organizations and communities we have worked or are working with.",
+    "featuredBadge": "Featured collaboration"
+  },
+  "socialProof": {
+    "eyebrow": "Voices & Partners",
+    "heading": "Testimonials",
+    "note": "Verified testimonials will be added here as permissions are finalized.",
+    "testimonialPlaceholder": "Testimonial coming soon",
+    "testimonialRolePlaceholder": "Organization / Partner — coming soon",
+    "partnerPlaceholder": "Partner logo — coming soon"
+  },
+  "ctaBand": {
+    "heading": "Need a crisis-response team or resilience training?",
+    "body": "Whether you are facing an urgent event or preparing your community and staff ahead of time, we will help you choose the right combination of delegation, consultation, and training.",
+    "primary": "Request a consultation",
+    "secondary": "Explore courses"
+  },
+  "footer": {
+    "navigation": "Explore",
+    "connect": "Connect",
+    "socialPlaceholder": "Link coming soon",
+    "copyright": "© Ash Impact. All rights reserved.",
+    "cta": "Request a consultation"
+  }
+}

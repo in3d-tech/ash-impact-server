@@ -76,3 +76,217 @@
     padding-top: 64px;
   }
 }
+
+/* ---------- Google button (append to index.css) ---------- */
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.btn-google:hover:not(:disabled) {
+  border-color: var(--faint);
+  background: rgba(0, 0, 0, 0.03);
+}
+.btn-google:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Landing-page look (scoped to .login-page; nothing else is touched) ---------- */
+
+.login-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  overflow: hidden;
+  background: var(--ink-deep);
+  color: var(--ink-foreground);
+}
+.login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 75% 55% at 72% 24%,
+      color-mix(in oklab, var(--ember) 22%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 65% 60% at 18% 72%,
+      color-mix(in oklab, var(--storm) 55%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      var(--ink-deep) 0%,
+      var(--ink) 52%,
+      oklch(0.14 0.04 248) 100%
+    );
+  animation: storm-drift 22s ease-in-out infinite;
+}
+
+.login-page .login-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  padding: 40px 36px 32px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55);
+}
+
+.login-page .app-header {
+  margin-bottom: 28px;
+}
+.login-page .app-title {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+.login-page .app-subtitle {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+}
+
+.login-page .field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.login-page .field input {
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+}
+.login-page .field input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+.login-page .field input:hover {
+  border-color: var(--ember);
+}
+.login-page .field input:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ember) 25%, transparent);
+}
+
+/* Primary button = the landing page's orange "ember" button */
+.login-page .btn.auth-submit {
+  border: 0;
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid rgb(0, 0, 0, 0.2);
+  background-image: var(--gradient-ember);
+  background-color: transparent;
+  color: var(--ink-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-ember);
+  transition:
+    filter 0.2s,
+    transform 0.2s;
+}
+.login-page .btn.auth-submit:hover:not(:disabled) {
+  background-color: transparent;
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  border-color: var(--ember);
+}
+.login-page .btn.auth-submit:active {
+  transform: none;
+}
+
+.login-page .auth-divider {
+  color: var(--muted-foreground);
+}
+.login-page .auth-divider::before,
+.login-page .auth-divider::after {
+  background: var(--border);
+}
+
+.login-page .btn-google {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  color: var(--foreground);
+  font-family: inherit;
+  font-weight: 600;
+}
+.login-page .btn-google:hover:not(:disabled) {
+  border-color: var(--ember);
+  background: var(--surface-warm);
+}
+
+.login-page .link-btn {
+  color: var(--muted-foreground);
+}
+.login-page .link-btn:hover {
+  color: var(--ember-deep);
+}
+
+.login-page .error {
+  border: 1px solid color-mix(in oklab, var(--destructive) 35%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--destructive) 8%, var(--card));
+  color: var(--destructive);
+}
+
+.login-page :focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .login-page {
+    padding: 16px 12px;
+  }
+  .login-page .login-card {
+    padding: 32px 22px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page::before {
+    animation: none;
+  }
+}

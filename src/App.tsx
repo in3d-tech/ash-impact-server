@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CreateVideo from "./components/Content";
+import GenerateModule from "./components/GenerateModule";
 import Library from "./components/Library";
 import Login from "./components/auth/Login";
 import { useLibrary } from "./hooks/useLibrary";
@@ -148,7 +148,7 @@ function App() {
                 We'll build an interactive video they can practise with.
               </p>
             </header>
-            <CreateVideo />
+            <GenerateModule />
           </section>
 
           <section hidden={view !== "library"}>

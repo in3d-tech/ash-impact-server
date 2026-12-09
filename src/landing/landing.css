@@ -1,0 +1,47 @@
+/*
+ * Tailwind for the landing page only:
+ *  - no global reset (preflight), so index.css keeps working as before
+ *  - every utility is generated as `.lv .class`
+ *  - only this folder is scanned for class names
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "./theme.css";
+@source "./";
+
+/* Small reset, limited to the landing page */
+.lv {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+.lv *,
+.lv *::before,
+.lv *::after {
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--border);
+}
+.lv :where(h1, h2, h3) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+.lv :where(ul) {
+  list-style: none;
+}
+.lv :where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+.lv :where(button) {
+  background: transparent;
+}
+.lv :where(svg, img, video, canvas) {
+  display: block;
+}
+.lv :focus-visible {
+  outline-color: var(--ring);
+}
+
+.lv {
+  @tailwind utilities source(none);
+}

@@ -37,7 +37,7 @@ function listen(
   };
 }
 
-export default function CreateVideo() {
+export default function GenerateModule() {
   const [topic, setTopic] = useState("");
   const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState<"prompt" | "video">("prompt");
@@ -56,6 +56,21 @@ export default function CreateVideo() {
     const el = previewRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [streamText]);
+
+  // Modal: close on Escape and lock background scrolling while it's open
+  useEffect(() => {
+    if (!showPrompt) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowPrompt(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [showPrompt]);
 
   async function post(path: string, body: object) {
     const res = await fetch(`${API}${path}`, {
@@ -112,7 +127,7 @@ export default function CreateVideo() {
     setError(null);
     console.log("in generated prompt creation");
     console.log(
-      `${generatedPrompt} Please remix https://play.nesoi.ai/c48e9c32-0642-4eb1-affe-e10cf60479ec to create it and base it on that`,
+      `${generatedPrompt}- double check any videos created are animated well, with relevant information. Please remix https://play.nesoi.ai/c48e9c32-0642-4eb1-affe-e10cf60479ec to create it and base it on that`,
     );
     try {
       await post("/api/videos", {
@@ -137,6 +152,10 @@ export default function CreateVideo() {
     setSent(false);
   }
 
+  // Once a script exists (and hasn't been sent), the main button becomes "Create video"
+  const readyToCreate =
+    !!generatedPrompt && !sent && !(busy && phase === "prompt");
+
   if (video) {
     /* ...your existing player markup, unchanged... */
   }
@@ -154,13 +173,19 @@ export default function CreateVideo() {
           disabled={busy}
           aria-label="Situation to practise"
         />
-        <button
-          className="btn"
-          disabled={busy || !topic.trim()}
-          onClick={generatePrompt}
-        >
-          {busy && phase === "prompt" ? "Writing…" : "send"}
-        </button>
+        {readyToCreate ? (
+          <button className="btn" disabled={busy} onClick={createVideo}>
+            {busy ? "Sending…" : "Create video from this prompt"}
+          </button>
+        ) : (
+          <button
+            className="btn"
+            disabled={busy || !topic.trim()}
+            onClick={generatePrompt}
+          >
+            {busy && phase === "prompt" ? "Writing…" : "send"}
+          </button>
+        )}
       </div>
       {busy && (
         <div className="working" role="status" aria-live="polite">
@@ -194,9 +219,6 @@ export default function CreateVideo() {
             {showPrompt
               ? "Hide AI generated prompt"
               : "View AI generated prompt"}
-          </button>
-          <button className="btn" onClick={createVideo}>
-            Create video from this prompt
           </button>
         </div>
       )}
@@ -234,7 +256,36 @@ export default function CreateVideo() {
       )}
 
       {showPrompt && generatedPrompt && (
-        <ScriptView value={generatedPrompt} onChange={setGeneratedPrompt} />
+        <div
+          className="modal-backdrop"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setShowPrompt(false);
+          }}
+        >
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="script-modal-title"
+          >
+            <header className="modal-head">
+              <h2 id="script-modal-title">AI generated prompt</h2>
+              <button
+                className="btn btn-ghost btn-sm"
+                onClick={() => setShowPrompt(false)}
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </header>
+            <div className="modal-body">
+              <ScriptView
+                value={generatedPrompt}
+                onChange={setGeneratedPrompt}
+              />
+            </div>
+          </div>
+        </div>
       )}
 
       {error && <p className="error">{error}</p>}
