@@ -1,0 +1,330 @@
+==============================================================================
+BASE SCRIPT - interactive module in the style of
+"PFA · Module 2 — Stress physiology and regulation" (version 2)
+Reference video: https://play.nesoi.ai/pfa-course-en-m2-v2
+Prepared 6 Dec 2026 for ASH Impact
+==============================================================================
+
+HOW TO USE THIS FILE
+- This is an approximate script rebuilt from the finished module and all the
+  revisions behind it. It is not a word-for-word copy of the original chats.
+- Replace anything in [SQUARE BRACKETS] with your own topic. The Module 2
+  example is kept beside each placeholder so you can see what "good" looked like.
+- Section E at the bottom is a ready-to-paste prompt. Paste it into Nessa with
+  your topic and source document, and you'll get a module built the way
+  Module 2 ended up after all its review rounds.
+
+------------------------------------------------------------------------------
+A. GLOBAL SPECIFICATION (applies to the whole module)
+------------------------------------------------------------------------------
+Audience        Mental health and emergency professionals learning immediate
+                support (first 72 hours). Adult, professional, calm tone.
+Language        English for everything: narration, dialogue, on-screen text, subtitles.
+Narrator        Calm male voice, one short narration per part (about 45-75 seconds).
+Length          About 90-110 minutes in total (roughly 25-35 min of interactive
+                parts plus about 75 min of optional explainer videos).
+Structure       11 parts: 7 teaching/practice parts + 3 video-series parts + 1 recap.
+Source loyalty  Keep the source document's content, order, terminology and
+                teaching tone. Don't cut material. Use the document's figures and graphs.
+Look            Calm clinical style: warm paper background, deep teal, one amber
+                accent per screen. Vary the visual style from other modules in
+                the course so it doesn't feel repetitive.
+Characters      International names (not names that sound local to one country),
+                varied ages and backgrounds. Women and men in BOTH roles: helpers
+                and people receiving help. Don't build every practice around
+                one character.
+Realism         People receiving help show realistic acute stress signs (rapid
+                breathing, trembling, freezing, confusion) that fit the situation
+                and are natural, not acted or exaggerated. No graphic injury.
+
+SCREEN RULES (from the review notes - apply to every part)
+1. Keep the prompt, the figure or options, the feedback and the next action
+   visible together on desktop, without scrolling. If it doesn't fit at a
+   readable size, split it into two consecutive steps.
+2. Every recurring category gets one colour AND a text label, used the same way
+   on every screen (e.g. Hyperarousal / Within the window / Hypoarousal).
+3. No citations on lesson screens. All sources go into one "View references"
+   panel on the recap screen.
+4. Prefer scenes over text: let learners choose which character to approach,
+   watch or hear the person's cues, decide what to say or do, and get short
+   feedback tied to their choice. Keep writing to a minimum.
+5. Most practices are full scenes with the helper and the person together on
+   screen, moving and speaking. Keep only one or two single-character conversations.
+6. Every live conversation has a fallback: a connection timeout with
+   Try again / Continue in writing / Back.
+7. Feedback reflects what the learner actually said or chose, and suggests one
+   next line to try. In writing mode, count "responses sent", not "times spoken".
+8. Show a short rationale after every quiz answer. After a wrong pick, highlight the correct one.
+9. A clearly visible Finish module button at the end of the review.
+10. Copyright notice on the recap/footer:
+    "© 2026 Ayelet Shmuel, ASH Impact. All rights reserved."
+
+------------------------------------------------------------------------------
+B. VIDEO LENGTH GUIDE (based on the videos in Module 2)
+------------------------------------------------------------------------------
+Module 2 uses two kinds of video:
+
+1) EXPLAINER VIDEOS (the three video-series parts)
+   - Animated explainers with their own voice-over and burned-in subtitles.
+   - Each one is 2:10 to 3:15 long (average about 2:45). Aim for at least
+     2:15 and no more than about 3:15 each.
+   - 9-10 videos per series, about 24-26 minutes per series. Each series has
+     a clear "core" path of 2-3 videos plus "deeper explanation" videos.
+   - In Module 2 these were videos the creator supplied (one per slide of the
+     source deck). For a new module, supply your own, or ask Nessa to produce
+     them at this length. Generated footage is made in short shots that get
+     joined, so ask for the length explicitly.
+   - Module 2 durations:
+     Series 1 (9 videos, ~26 min): 2:57, 2:56, 3:01, 2:52, 2:51, 2:48, 2:55, 2:58, 2:38
+     Series 2 (9 videos, ~24 min): 2:47, 2:43, 2:46, 2:46, 2:47, 2:38, 2:43, 2:37, 2:20
+     Series 3 (10 videos, ~24 min): 3:15, 2:10, 2:35, 2:23, 2:18, 2:15, 2:11, 2:31, 2:21, 2:19
+
+2) SCENE CLIPS (inside the practices)
+   - Realistic, documentary-style live-action clips of a person (or helper and
+     person) in a real setting. Spoken lines with captions.
+   - Each clip is about 10 seconds. Consequence clips (what happens after a poor
+     or a good choice) are 5-10 seconds.
+   - A scenario "film" is built from 3-5 of these beats with decision pauses in between.
+   - Module 2 has about 15 scene clips.
+
+------------------------------------------------------------------------------
+C. PART-BY-PART SCRIPT
+------------------------------------------------------------------------------
+
+PART 1 - [CORE CONCEPT 1]   (Module 2: "Your brain under threat")   ~6-8 min
+Narration (about 60 sec):
+  "[Why this matters in the first contact]. This module explains [the core
+  mechanisms], as background for immediate support. The practical aim is clear
+  communication, and an appropriate next action, within the first seventy-two
+  hours. Start with [the key figure from the source document]. The labels are
+  teaching shorthand: [what they really are]. Explore each point on the figure,
+  and notice what a helper should, and should not, conclude when [typical field moment]."
+  Module 2 example: "...Start with the green, blue and red brain from the course
+  slides. The labels, executive, emotional and survival, are teaching
+  shorthand. These areas work together as interacting networks, not as switches..."
+Screens:
+  1. Big statement: why this matters to what helpers see in the first contact.
+  2. Figure explorer: [key figure] with large labels, numbered hotspots beside
+     each feature, and the explanation shown next to the figure. The
+     teaching-shorthand note sits by the figure title.
+  3. Callout: what a helper should / should not conclude.
+  4. Scene practice (branching video): [Character A] struggles with [task] when
+     [Helper] asks. The video pauses; the learner picks one short next line;
+     feedback per option. (Module 2: Luca can't remember his family's phone
+     number when Ingrid asks.)
+  5. Quiz (2 questions), a rationale for every option.
+
+PART 2 - [CORE CONCEPT 2]   (Module 2: "Stress hormones and the body")   ~6-8 min
+Narration (about 60 sec):
+  "[Mechanism A] is rapid: [steps]. [Mechanism B] is generally slower: [steps].
+  The two can overlap, and the curves are illustrative only. [Second table or
+  figure]. A sign in the body tells you what you can see, not what caused it."
+Screens:
+  1. Two pathways side by side, consistent colours, shared time axis; both
+     curves and the selected explanation stay visible.
+  2. Comparison table in the same layout (Module 2: sympathetic vs parasympathetic).
+  3. Labelled tiles that stay in view while one expands (Module 2: six body systems).
+  4. Guidance panel: when to seek medical assessment (lead with the guidance;
+     have the clinical lead approve any quote that could undercut it).
+  5. Scene practice: [new instruction interrupts the conversation] is filmed;
+     pause; the learner chooses what the helper checks or says next.
+  6. Short build-the-sequence activity (tap or click to place), then run both
+     pathways to see the speed contrast.
+  7. Quiz with rationale: "a teaching curve can't tell you [X] in this person".
+
+PART 3 - VIDEO SERIES 1: [THEME]   (Module 2: "the brain and body under threat")
+  9 explainer videos, 2:15-3:15 each, about 26 min. No narration on this page.
+  Each in its own player with title, unit label and running time; marks itself
+  watched at the end; pauses when the learner leaves.
+  Label 2-3 as CORE and the rest as DEEPER EXPLANATION. After one core clip,
+  add one short observation or choice question.
+  Put the teaching qualifier next to any metaphor title ("The Control Tower
+  Goes Offline" = a teaching image, not anatomy).
+  Module 2 titles: Trauma Is Not the Event · The Three Brains · The Amygdala ·
+  The Hippocampus · The Prefrontal Cortex · The HPA Axis · Neuroplasticity ·
+  Neuroception · Somatic Symptoms.
+
+PART 4 - [OBSERVATION FRAMEWORK]   (Module 2: "Six patterns under immediate threat")   ~8-10 min
+Narration (about 60 sec):
+  "This course uses [N] labels to organize what you observe: [labels]. They are
+  not diagnoses, and not a fixed sequence. Patterns can overlap, change, or be
+  absent. Then we look closely at [one pattern], through [Character] at [place].
+  Describe first, check other explanations, and simplify the next exchange."
+Screens:
+  1. [N] labelled, consistently coloured tiles, one visible example each.
+  2. Sort: examples and destinations side by side; a short reason after each
+     placement; the "patterns overlap and change" note stays beside the task.
+  3. In-depth cards for the hardest pattern (keep "proposed mechanism" wording).
+  4. ROOM SCENE: one setting (Module 2: a roadside at dusk) with 3 people
+     visible together (Module 2: Piotr, Marta, Wei). The learner picks a person
+     -> their cues play -> "what did you directly observe?" -> "what would you check next?"
+  5. Figure explorer on one character's presentation (hotspots + explanation together).
+  6. Role-play with a pause (spoken or typed): the helper simplifies the
+     exchange, the character's response is shown, the learner judges whether
+     it helped; short example and feedback.
+
+PART 5 - VIDEO SERIES 2: [THEME]   (Module 2: "the polyvagal ladder and survival responses")
+  9 explainer videos, 2:20-2:50 each, about 24 min. Same player rules as Part 3.
+  Open with the framework's status (e.g. "a proposed explanation"). Explicitly
+  link these videos' labels to Part 4's labels, using the same terms and colours.
+  Core path: one clip + one short case question (what do you see, what do you check).
+
+PART 6 - [APPLIED MODEL]   (Module 2: "The window of tolerance")   ~10-12 min
+Narration (about 70 sec):
+  "[Model], associated with [author], is a way to talk about [what it
+  describes]. Above it, [state]. Below it, [state]. It is a model to use
+  together with the person, not a diagnosis or a measurement. Try the
+  simulation: see what moves [Character]'s line, and what narrows or widens the
+  window. In immediate support, the aim is enough regulation and connection for
+  the next feasible step."
+Screens:
+  1. Key statement + 2-3 figure explorers, the same three labels and colours throughout.
+  2. Interactive simulation: controls grouped as "Events in the moment" and
+     "Conditions that change the edges", with graph, controls and result
+     visible together. Keep a "teaching simulation" label.
+  3. LISTEN AND PACE: the learner picks one of 3 characters (Module 2: Ben,
+     Hugo, Andrei), hears their clip OR reads the transcript, names one cue,
+     and picks one pacing change.
+  4. One transfer example (Module 2: tearful but still able to choose; distress
+     can coexist with functioning).
+  5. Place [Character]: a slider over labelled zone bands, with feedback on what
+     they can still do.
+  6. Reflect as 3 quick choices: one cue they're losing the thread, one
+     capacity they still have, one pacing adjustment.
+
+PART 7 - VIDEO SERIES 3: [THEME]   (Module 2: "the window of tolerance and regulation")
+  10 explainer videos, 2:10-3:15 each, about 24 min. Same player rules.
+  Short core sequence of 3 with one pause ("what might the helper say or
+  change?"). Label the rest as follow-on learning. Align any technique video
+  (e.g. breathing) with the consent and medical-check rules taught in the module.
+
+PART 8 - SCENARIO FILM: [SCENARIO]   (Module 2: "Scenario B: at the roadside")   ~6-8 min
+Narration (about 50 sec):
+  "Now meet [Character] in [scenario]. [Situation in two sentences: what
+  happened, who's missing, what's unknown]. [Helper] is the PFA helper. As you
+  watch, keep two lists in mind: what you can actually observe, and what you
+  might be tempted to assume about the cause. The film will pause and ask you
+  to decide. Remember the order: [the first check] comes before psychological support."
+Film beats (about 10 sec each):
+  Beat 1  [Character] in the setting, visibly distressed (shaking, fast breathing),
+          asks the key question (Module 2: "Is he alive? The other driver... is he alive?").
+  PAUSE   Before the helper speaks: the learner picks what they observe.
+  Beat 2  The helper introduces themselves.
+  DECIDE  What the helper does first.
+          - Poor choice (e.g. a breathing exercise first) -> consequence clip
+            (Module 2: "My chest hurts").
+          - Good choice -> honest information + "has the medical team checked you?"
+  DECIDE  Next step.
+  Beat 3  Close: the helper brings the paramedic, and asks whom to contact.
+Screens after the film:
+  - "Observed or assumed?": two labelled, coloured columns (Observation: seen,
+    heard or reported · Assumption: a guess about the cause). Include a
+    reported symptom vs an inference (Module 2: "My chest hurts" vs "her chest
+    pain is from panic").
+  - "The next check, then support": the learner chooses the first check before
+    the sample line and rationale appear. Their choice carries into Part 9.
+
+PART 9 - LIVE PRACTICE: [CHARACTER] IN THE SCENE   ~5-10 min
+Narration (about 45 sec):
+  "Now it's your turn to be the helper. [Character] is still [where]. [What
+  hasn't happened yet]. Talk with them as you would in the field. Introduce
+  yourself and your role, keep it brief and factual, and make [the first check]
+  your first step. Notice how they respond to what you do. When you finish, use the self-check."
+Setup:
+  - A wide scene: the learner sees [Character] and the helper together in the
+    setting, then talks live (voice or typing).
+  - Brief shows "Your line from the scenario" with a "Use my line" button.
+  - Connection timeout with Try again / Continue in writing / Back.
+Character instructions (template):
+  "You are [Name], [who/where] minutes after [event]. When the conversation
+  opens, say only, [emotion and body cue]: "[opening line]". Then stop and wait
+  for the helper. You calm a little only when the helper [helpful actions:
+  introduces their role, checks medical assessment, gives honest information,
+  offers a small choice]. You become more agitated with [unhelpful actions:
+  false promises, 'calm down', techniques before a medical check]. You shut down
+  if asked for graphic details."
+After the talk:
+  - Debrief tied to what the learner actually said, plus one suggested next line to try.
+  - Self-check, example helper lines, retry; after a retry, compare one action across attempts.
+
+PART 10 - REVIEW   ~5 min
+Narration (about 45 sec):
+  "Let's bring it together. [3-4 key takeaways in one sentence each]. And in
+  the field, [the first check] comes first. Answer the last questions, and
+  choose what you'll check first next time."
+Screens:
+  1. Takeaways as a compact mind map around "What do I observe, check and do next?"
+  2. Two characters side by side (Module 2: Marco and Piotr). Choose a first
+     check for each; short rationale. Poor choice -> consequence clip; good choice -> closing clip.
+  3. Two final questions with a rationale after each.
+  4. One multiple-choice transfer question (Module 2: a man shaking after a
+     collision who can still answer a short question), with the Finish module button right under it.
+
+PART 11 - MODULE RECAP   (silent, no narration)
+  - Open mind map with curved branches and rounded labels, 4 groups (Module 2:
+    brain and body under threat · patterns and cues · the window of tolerance · decisions in practice).
+  - Small portraits of everyone the learner met, each tied to a part.
+  - "Up next: [next module]".
+  - "View references" button with every source from the module.
+  - Footer: © 2026 Ayelet Shmuel, ASH Impact. All rights reserved.
+
+------------------------------------------------------------------------------
+D. CHARACTER SHEET (fill in; Module 2 cast shown as an example)
+------------------------------------------------------------------------------
+Role in module             Module 2 example            Your version
+Main case (scenario/live)  Noa, passenger after a road collision    [ ]
+Helper in scenario         Daniel                       [ ]
+Part 1 scene               Luca (receiving), Ingrid (helper)   [ ]
+Part 4 room (3 people)     Piotr, Marta, Wei            [ ]
+Part 6 listen-and-pace     Ben, Hugo, Andrei            [ ]
+Review pair                Marco (+ helper Hana), Piotr [ ]
+Check: international names, women and men in both roles, varied ages.
+
+------------------------------------------------------------------------------
+E. READY-TO-PASTE PROMPT
+------------------------------------------------------------------------------
+Create a new interactive module in English on [TOPIC], for [AUDIENCE],
+based on the attached source document [FILE NAME]. Model it on
+https://play.nesoi.ai/pfa-course-en-m2-v2 (structure and practice style),
+but give it its own visual look within our calm clinical identity.
+
+Keep the source document's content, order, terminology and tone. Don't cut
+material, and use its figures and graphs as interactive figure explorers.
+
+Structure, 11 parts:
+1 [Concept 1] - figure explorer + branching scene practice + quiz.
+2 [Concept 2] - side-by-side comparison, expanding tiles, medical-check
+  guidance, scene practice, sequence builder, quiz.
+3 Video series 1 [theme] - [9] explainer videos, each 2:15-3:15 long, with
+  voice-over and subtitles; label core vs deeper; one question after a core clip.
+4 [Observation framework] - labelled coloured tiles, sort with reasons, one
+  room scene with 3 people the learner can approach, spoken/typed role-play.
+5 Video series 2 [theme] - [9] explainer videos, 2:15-3:15 each, linked to
+  Part 4's labels.
+6 [Applied model] - figure explorers, interactive simulation, listen-and-pace
+  with 3 characters, slider placement, 3-choice reflection.
+7 Video series 3 [theme] - [10] explainer videos, 2:10-3:15 each, short core sequence.
+8 Scenario film [scenario] - realistic documentary-style clips (about 10 s
+  each) with decision pauses and consequence clips; observed vs assumed.
+9 Live practice - the learner talks (voice or typing) with [character]
+  inside the full scene with the helper visible; writing fallback; debrief
+  on what they actually said.
+10 Review - mind map, two characters side by side, two final questions,
+  transfer question, Finish module button.
+11 Recap - mind map, portraits of everyone met, Up next, View references,
+  copyright footer.
+
+Rules: male narrator, one short narration per part. Prompt, options,
+feedback and next action visible together without scrolling (split
+screens if needed). Same colour + text label for each category throughout.
+No citations on lesson screens, all in View references. International
+names, women and men in both helper and survivor roles. Realistic,
+natural acute-stress signs, nothing graphic. Most practices are full
+scenes with helper and person together; at most two single-character
+conversations. Rationale after every answer. Copyright notice:
+"© 2026 Ayelet Shmuel, ASH Impact. All rights reserved."
+[Attach or describe your explainer videos, or ask Nessa to produce them at
+2:15-3:15 each.]
+
+[END OF FILE]
+'
