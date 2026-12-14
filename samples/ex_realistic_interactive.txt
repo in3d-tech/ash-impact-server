@@ -1,0 +1,529 @@
+==============================================================================
+BASE SCRIPT v2 (LIVE-ACTION) - interactive module in the style of
+"PFA · Module 2 — Stress physiology and regulation" (structure)
+with the live-action scene realism of "Demo Indonesia 2" (scenes)
+Structure reference: https://play.nesoi.ai/pfa-course-en-m2-v2
+Realism reference:   https://play.nesoi.ai/demo-indonesia-2-ash
+Prepared 14 Dec 2026 for ASH Impact
+==============================================================================
+
+HOW TO USE THIS FILE
+- Replace anything in [SQUARE BRACKETS] with your own topic. The Module 2
+  example is kept beside each placeholder so you can see what "good" looked like.
+- Fill in Section F (the scene bible) FIRST. Realistic scenes come from a fixed
+  world and a fixed cast that never change between shots. That page matters
+  more than any other line in this file.
+- Section G is a shot-sheet template. Every live-action moment in the module is
+  written as a list of short shots in that format.
+- Section E is the ready-to-paste prompt. Paste it into Nessa together with the
+  filled-in Sections D and F and your source document.
+
+LIVE-ACTION RULE (replaces "animated in a live way")
+- Every video inside the module is PHOTOREALISTIC LIVE-ACTION FOOTAGE of real-
+  looking people moving and speaking: documentary style, not cartoon, not
+  illustration, not a still image with a slow zoom.
+  (Say "live-action" or "photorealistic footage", never "animated": "animated"
+  can produce cartoon explainers like the ones in Module 2.)
+- Illustrations, figures and diagrams stay on the interactive teaching screens.
+  They are never used as the picture inside a video.
+
+------------------------------------------------------------------------------
+A. GLOBAL SPECIFICATION (applies to the whole module)
+------------------------------------------------------------------------------
+Audience        Mental health and emergency professionals learning immediate
+                support (first 72 hours). Adult, professional, calm tone.
+Language        English for everything: narration, dialogue, on-screen text, subtitles.
+Narrator        Calm male voice, one short narration per part (about 45-75 seconds).
+Length          About 90-110 minutes in total (roughly 25-35 min of interactive
+                parts plus about 75 min of optional explainer videos).
+Structure       11 parts: 7 teaching/practice parts + 3 video-series parts + 1 recap.
+Source loyalty  Keep the source document's content, order, terminology and
+                teaching tone. Don't cut material. Use the document's figures and graphs.
+Look            Calm clinical style: warm paper background, deep teal, one amber
+                accent per screen. Vary the visual style from other modules in
+                the course so it doesn't feel repetitive.
+Characters      International names (not names that sound local to one country),
+                varied ages and backgrounds. Women and men in BOTH roles: helpers
+                and people receiving help. Don't build every practice around
+                one character.
+Realism         People receiving help show realistic acute stress signs (rapid
+                breathing, trembling, freezing, confusion) that fit the situation
+                and are natural, not acted or exaggerated. No graphic injury.
+
+SCREEN RULES (from the review notes - apply to every part)
+1. Keep the prompt, the figure or options, the feedback and the next action
+   visible together on desktop, without scrolling. If it doesn't fit at a
+   readable size, split it into two consecutive steps.
+2. Every recurring category gets one colour AND a text label, used the same way
+   on every screen (e.g. Hyperarousal / Within the window / Hypoarousal).
+3. No citations on lesson screens. All sources go into one "View references"
+   panel on the recap screen.
+4. Prefer scenes over text: let learners choose which character to approach,
+   watch or hear the person's cues, decide what to say or do, and get short
+   feedback tied to their choice. Keep writing to a minimum.
+5. Most practices are full scenes with the helper and the person together on
+   screen, moving and speaking. Keep only one or two single-character conversations.
+6. Every live conversation has a fallback: a connection timeout with
+   Try again / Continue in writing / Back.
+7. Feedback reflects what the learner actually said or chose, and suggests one
+   next line to try. In writing mode, count "responses sent", not "times spoken".
+8. Show a short rationale after every quiz answer. After a wrong pick, highlight the correct one.
+9. A clearly visible Finish module button at the end of the review.
+10. Copyright notice on the recap/footer:
+    "© 2026 Ayelet Shmuel, ASH Impact. All rights reserved."
+
+------------------------------------------------------------------------------
+B. VIDEO GUIDE (lengths from Module 2, build method from Demo Indonesia 2)
+------------------------------------------------------------------------------
+THE ONE THING TO KNOW: realistic live-action footage is made ONE SHOT AT A TIME,
+each shot about 8-10 seconds, and the shots are joined into longer videos.
+So a "2:30 video" is really a list of about 15 shots. A prompt that only says
+"a 2:30 video about X" gets loose, inconsistent results. A prompt with a shot
+list gets Demo Indonesia 2. (That demo uses 61 live-action shots in total.)
+
+1) OPENING FILM (new; Demo Indonesia 2 chapter 0)
+   - 45-60 seconds = 5-6 wide shots of the place where the story happens,
+     with the narrator's voice-over mixed in and quiet ambient sound.
+   - If real news photos of a real event are used, they are only the visual
+     model. Credit them, and tag the film "Dramatised scenes, not real footage".
+   - Show a content warning before it, and a Skip button.
+
+2) EXPLAINER VIDEOS (the three video-series parts)
+   - Lengths stay as in Module 2: 2:10-3:15 each (average about 2:45),
+     9-10 per series, about 24-26 minutes per series, core path of 2-3 videos.
+   - LIVE-ACTION VERSION = an on-camera expert presenter (Demo Indonesia 2:
+     "Profesor Sari", fictional), filmed in one fixed location (e.g. her
+     book-lined study) in the same clothes in every shot:
+       * one spoken sentence per shot (about 10 seconds, 20-25 words)
+       * a 2:30 video = about 15 shots; a 3:00 video = about 18 shots
+       * write the script as numbered sentences, ONE PER SHOT, in final wording
+       * vary the framing every 3-4 shots (medium, close, slightly wider at
+         a different angle) so it never looks like a frozen talking head
+       * section labels and key terms appear on screen BESIDE the footage,
+         never baked into it
+   - Module 2 durations (for reference):
+     Series 1 (9 videos, ~26 min): 2:57, 2:56, 3:01, 2:52, 2:51, 2:48, 2:55, 2:58, 2:38
+     Series 2 (9 videos, ~24 min): 2:47, 2:43, 2:46, 2:46, 2:47, 2:38, 2:43, 2:37, 2:20
+     Series 3 (10 videos, ~24 min): 3:15, 2:10, 2:35, 2:23, 2:18, 2:15, 2:11, 2:31, 2:21, 2:19
+   - Honest note: 28 explainers at about 15 shots each is about 420 shots.
+     That is a big build. You can either make one expert presenter series
+     per part, or keep 2-3 core videos in each series live-action and supply
+     the rest yourself.
+
+3) SCENE CLIPS (inside the practices)
+   - 7-10 seconds each. One action, or ONE spoken line, per shot.
+   - A case film = 6-8 shots (Demo Indonesia 2: the helper enters the crowded
+     hall -> walks through -> kneels -> introduces herself -> the mistake ->
+     the person shuts down), with decision pauses between shots.
+   - Consequence clips 5-10 seconds. Repair film = 4-5 shots that replay the
+     moment done well.
+   - Captions and subtitles are added by the player afterwards, never baked
+     into the footage.
+
+------------------------------------------------------------------------------
+C. PART-BY-PART SCRIPT
+------------------------------------------------------------------------------
+
+PART 1 - [CORE CONCEPT 1]   (Module 2: "Your brain under threat")   ~6-8 min
+Narration (about 60 sec):
+  "[Why this matters in the first contact]. This module explains [the core
+  mechanisms], as background for immediate support. The practical aim is clear
+  communication, and an appropriate next action, within the first seventy-two
+  hours. Start with [the key figure from the source document]. The labels are
+  teaching shorthand: [what they really are]. Explore each point on the figure,
+  and notice what a helper should, and should not, conclude when [typical field moment]."
+  Module 2 example: "...Start with the green, blue and red brain from the course
+  slides. The labels, executive, emotional and survival, are teaching
+  shorthand. These areas work together as interacting networks, not as switches..."
+Screens:
+  1. Big statement: why this matters to what helpers see in the first contact.
+  2. Figure explorer: [key figure] with large labels, numbered hotspots beside
+     each feature, and the explanation shown next to the figure. The
+     teaching-shorthand note sits by the figure title.
+  3. Callout: what a helper should / should not conclude.
+  4. Scene practice (branching video): [Character A] struggles with [task] when
+     [Helper] asks. The video pauses; the learner picks one short next line;
+     feedback per option. (Module 2: Luca can't remember his family's phone
+     number when Ingrid asks.)
+     LIVE-ACTION: 3-4 shots in the Section F setting. Shot 1: the helper
+     arrives and asks the question. Shot 2: the person tries, falters, looks
+     away (no line, or one short line). Pause for the choice. Shots 3a/3b:
+     a 6-8 s reaction to each choice. Write every shot in the Section G format.
+  5. Quiz (2 questions), a rationale for every option.
+
+PART 2 - [CORE CONCEPT 2]   (Module 2: "Stress hormones and the body")   ~6-8 min
+Narration (about 60 sec):
+  "[Mechanism A] is rapid: [steps]. [Mechanism B] is generally slower: [steps].
+  The two can overlap, and the curves are illustrative only. [Second table or
+  figure]. A sign in the body tells you what you can see, not what caused it."
+Screens:
+  1. Two pathways side by side, consistent colours, shared time axis; both
+     curves and the selected explanation stay visible.
+  2. Comparison table in the same layout (Module 2: sympathetic vs parasympathetic).
+  3. Labelled tiles that stay in view while one expands (Module 2: six body systems).
+  4. Guidance panel: when to seek medical assessment (lead with the guidance;
+     have the clinical lead approve any quote that could undercut it).
+  5. Scene practice: [new instruction interrupts the conversation] is filmed
+     (3 shots: the conversation, the interruption, the person's body reacting);
+     pause; the learner chooses what the helper checks or says next.
+  6. Short build-the-sequence activity (tap or click to place), then run both
+     pathways to see the speed contrast.
+  7. Quiz with rationale: "a teaching curve can't tell you [X] in this person".
+
+PART 3 - VIDEO SERIES 1: [THEME]   (Module 2: "the brain and body under threat")
+  9 explainer videos, 2:15-3:15 each, about 26 min. No narration on this page.
+  Each in its own player with title, unit label and running time; marks itself
+  watched at the end; pauses when the learner leaves.
+  Label 2-3 as CORE and the rest as DEEPER EXPLANATION. After one core clip,
+  add one short observation or choice question.
+  Put the teaching qualifier next to any metaphor title ("The Control Tower
+  Goes Offline" = a teaching image, not anatomy).
+  LIVE-ACTION: the expert presenter from Section F, script written as one
+  sentence per shot (Section B.2). Any diagram the expert refers to is shown
+  on screen beside the footage.
+  Module 2 titles: Trauma Is Not the Event · The Three Brains · The Amygdala ·
+  The Hippocampus · The Prefrontal Cortex · The HPA Axis · Neuroplasticity ·
+  Neuroception · Somatic Symptoms.
+
+PART 4 - [OBSERVATION FRAMEWORK]   (Module 2: "Six patterns under immediate threat")   ~8-10 min
+Narration (about 60 sec):
+  "This course uses [N] labels to organize what you observe: [labels]. They are
+  not diagnoses, and not a fixed sequence. Patterns can overlap, change, or be
+  absent. Then we look closely at [one pattern], through [Character] at [place].
+  Describe first, check other explanations, and simplify the next exchange."
+Screens:
+  1. [N] labelled, consistently coloured tiles, one visible example each.
+  2. Sort: examples and destinations side by side; a short reason after each
+     placement; the "patterns overlap and change" note stays beside the task.
+  3. In-depth cards for the hardest pattern (keep "proposed mechanism" wording).
+  4. ROOM SCENE: one setting (Module 2: a roadside at dusk) with 3 people
+     visible together (Module 2: Piotr, Marta, Wei). The learner picks a person
+     -> their cues play -> "what did you directly observe?" -> "what would you check next?"
+     LIVE-ACTION (Demo Indonesia 2 method): one wide establishing still of the
+     place from the learner's eye level, with all 3 people visible, full body,
+     each in their own spot. Tapping a person zooms toward them, and their
+     8-10 s cue clip starts from that SAME picture, so the cut is invisible.
+     Each cue clip shows body language only (trembling hands, scanning faces,
+     over-polite nodding), with at most one short line.
+  5. Figure explorer on one character's presentation (hotspots + explanation together).
+  6. Role-play with a pause (spoken or typed): the helper simplifies the
+     exchange, the character's response is shown, the learner judges whether
+     it helped; short example and feedback.
+
+PART 5 - VIDEO SERIES 2: [THEME]   (Module 2: "the polyvagal ladder and survival responses")
+  9 explainer videos, 2:20-2:50 each, about 24 min. Same player rules as Part 3.
+  Open with the framework's status (e.g. "a proposed explanation"). Explicitly
+  link these videos' labels to Part 4's labels, using the same terms and colours.
+  Core path: one clip + one short case question (what do you see, what do you check).
+
+PART 6 - [APPLIED MODEL]   (Module 2: "The window of tolerance")   ~10-12 min
+Narration (about 70 sec):
+  "[Model], associated with [author], is a way to talk about [what it
+  describes]. Above it, [state]. Below it, [state]. It is a model to use
+  together with the person, not a diagnosis or a measurement. Try the
+  simulation: see what moves [Character]'s line, and what narrows or widens the
+  window. In immediate support, the aim is enough regulation and connection for
+  the next feasible step."
+Screens:
+  1. Key statement + 2-3 figure explorers, the same three labels and colours throughout.
+  2. Interactive simulation: controls grouped as "Events in the moment" and
+     "Conditions that change the edges", with graph, controls and result
+     visible together. Keep a "teaching simulation" label.
+  3. LISTEN AND PACE: the learner picks one of 3 characters (Module 2: Ben,
+     Hugo, Andrei), WATCHES their 10 s clip (speaking on camera, voice and
+     body telling the story) OR reads the transcript, names one cue, and picks
+     one pacing change.
+  4. One transfer example (Module 2: tearful but still able to choose; distress
+     can coexist with functioning).
+  5. Place [Character]: a slider over labelled zone bands, with feedback on what
+     they can still do.
+  6. Reflect as 3 quick choices: one cue they're losing the thread, one
+     capacity they still have, one pacing adjustment.
+
+PART 7 - VIDEO SERIES 3: [THEME]   (Module 2: "the window of tolerance and regulation")
+  10 explainer videos, 2:10-3:15 each, about 24 min. Same player rules.
+  Short core sequence of 3 with one pause ("what might the helper say or
+  change?"). Label the rest as follow-on learning. Align any technique video
+  (e.g. breathing) with the consent and medical-check rules taught in the module.
+
+PART 8 - SCENARIO FILM: [SCENARIO]   (Module 2: "Scenario B: at the roadside")   ~6-8 min
+Narration (about 50 sec):
+  "Now meet [Character] in [scenario]. [Situation in two sentences: what
+  happened, who's missing, what's unknown]. [Helper] is the PFA helper. As you
+  watch, keep two lists in mind: what you can actually observe, and what you
+  might be tempted to assume about the cause. The film will pause and ask you
+  to decide. Remember the order: [the first check] comes before psychological support."
+Film shots (7-10 sec each, every one written in the Section G format;
+Demo Indonesia 2's case film has 8):
+  Shot 1  Wide: the setting with life in it. Background people in restrained
+          distress, other responders working (Section F "background life").
+  Shot 2  The helper arrives, pauses, takes in the scene, walks toward the person.
+  Shot 3  Two-shot: [Character] visibly distressed (shaking, fast breathing),
+          asks the key question, lips in sync (Module 2: "Is he alive? The
+          other driver... is he alive?").
+  PAUSE   Before the helper speaks: the learner picks what they observe.
+  Shot 4  The helper crouches to eye level and introduces themselves (one line).
+  DECIDE  What the helper does first.
+          - Poor choice (e.g. a breathing exercise first) -> 6-8 s consequence
+            clip (Module 2: "My chest hurts" - she presses a hand to her chest).
+          - Good choice -> Shot 5: honest information + "has the medical team
+            checked you?"; Shot 6: her shoulders drop slightly, she answers.
+  DECIDE  Next step.
+  Shot 7  The helper waves the paramedic over, without moving her.
+  Shot 8  Close: the paramedic kneels; the helper asks whom to contact.
+Optional (Demo Indonesia 2 used this well): a MISTAKE version and a REPAIR
+version of the same moment. Show the mistake once in a muted look as a
+"flashback", then 4-5 repair shots of the same people doing it well.
+Screens after the film:
+  - "Observed or assumed?": two labelled, coloured columns (Observation: seen,
+    heard or reported · Assumption: a guess about the cause). Include a
+    reported symptom vs an inference (Module 2: "My chest hurts" vs "her chest
+    pain is from panic").
+  - "The next check, then support": the learner chooses the first check before
+    the sample line and rationale appear. Their choice carries into Part 9.
+
+PART 9 - LIVE PRACTICE: [CHARACTER] IN THE SCENE   ~5-10 min
+Narration (about 45 sec):
+  "Now it's your turn to be the helper. [Character] is still [where]. [What
+  hasn't happened yet]. Talk with them as you would in the field. Introduce
+  yourself and your role, keep it brief and factual, and make [the first check]
+  your first step. Notice how they respond to what you do. When you finish, use the self-check."
+Setup:
+  - A wide scene: the learner sees [Character] and the helper together in the
+    setting, then talks live (voice or typing).
+  - LIVE-ACTION (Demo Indonesia 2 method): the learner first sees the wide view
+    of the same place from the film, with [Character] full body in their spot
+    and a soft glowing hotspot on them. Tapping it moves in close. The live
+    talking character is made from a photoreal full-body picture of the SAME
+    person, in the same clothes, same spot and same light as in the film,
+    looking at the camera with eyes open and mouth closed. If they hold
+    something (Demo Indonesia 2: her sleeping daughter), it stays in every
+    picture.
+  - The character's opening line is the last thing they said in the film, so
+    the live conversation feels like the film continuing.
+  - Brief shows "Your line from the scenario" with a "Use my line" button.
+  - Connection timeout with Try again / Continue in writing / Back.
+Character instructions (template):
+  "You are [Name], [who/where] minutes after [event]. When the conversation
+  opens, say only, [emotion and body cue]: "[opening line]". Then stop and wait
+  for the helper. You calm a little only when the helper [helpful actions:
+  introduces their role, checks medical assessment, gives honest information,
+  offers a small choice]. You become more agitated with [unhelpful actions:
+  false promises, 'calm down', techniques before a medical check]. You shut down
+  if asked for graphic details. You open up only when it is earned, a little
+  at a time. Your [body cue, e.g. breathing] gets worse if it is ignored.
+  You speak in short, broken sentences, as a person in shock does, never in
+  long explanations."
+After the talk:
+  - Debrief tied to what the learner actually said, plus one suggested next line to try.
+  - Self-check, example helper lines, retry; after a retry, compare one action across attempts.
+
+PART 10 - REVIEW   ~5 min
+Narration (about 45 sec):
+  "Let's bring it together. [3-4 key takeaways in one sentence each]. And in
+  the field, [the first check] comes first. Answer the last questions, and
+  choose what you'll check first next time."
+Screens:
+  1. Takeaways as a compact mind map around "What do I observe, check and do next?"
+  2. Two characters side by side (Module 2: Marco and Piotr). Choose a first
+     check for each; short rationale. Poor choice -> consequence clip; good choice -> closing clip.
+     (Each person: one 10 s question clip, one 6-8 s consequence, one 8-10 s close.)
+  3. Two final questions with a rationale after each.
+  4. One multiple-choice transfer question (Module 2: a man shaking after a
+     collision who can still answer a short question), with the Finish module button right under it.
+
+PART 11 - MODULE RECAP   (silent, no narration)
+  - Open mind map with curved branches and rounded labels, 4 groups (Module 2:
+    brain and body under threat · patterns and cues · the window of tolerance · decisions in practice).
+  - Small portraits of everyone the learner met, each tied to a part.
+  - "Up next: [next module]".
+  - "View references" button with every source from the module.
+  - Footer: © 2026 Ayelet Shmuel, ASH Impact. All rights reserved.
+
+------------------------------------------------------------------------------
+D. CHARACTER SHEET (fill in; Module 2 cast shown as an example)
+------------------------------------------------------------------------------
+Role in module             Module 2 example            Your version
+Main case (scenario/live)  Noa, passenger after a road collision    [ ]
+Helper in scenario         Daniel                       [ ]
+Part 1 scene               Luca (receiving), Ingrid (helper)   [ ]
+Part 4 room (3 people)     Piotr, Marta, Wei            [ ]
+Part 6 listen-and-pace     Ben, Hugo, Andrei            [ ]
+Review pair                Marco (+ helper Hana), Piotr [ ]
+Expert presenter           (new) e.g. Prof. [Name], 50s, study   [ ]
+Check: international names, women and men in both roles, varied ages.
+For EVERY person above, also fill in their "look lock" in Section F.
+
+------------------------------------------------------------------------------
+E. READY-TO-PASTE PROMPT
+------------------------------------------------------------------------------
+Create a new interactive module in English on [TOPIC], for [AUDIENCE],
+based on the attached source document [FILE NAME]. Model the STRUCTURE and
+practice style on https://play.nesoi.ai/pfa-course-en-m2-v2, and the LIVE-
+ACTION SCENES on https://play.nesoi.ai/demo-indonesia-2-ash (same realism,
+same build method). Give it its own visual look within our calm clinical identity.
+
+Keep the source document's content, order, terminology and tone. Don't cut
+material, and use its figures and graphs as interactive figure explorers.
+
+Structure, 11 parts:
+1 [Concept 1] - figure explorer + branching live-action scene (3-4 shots) + quiz.
+2 [Concept 2] - side-by-side comparison, expanding tiles, medical-check
+  guidance, live-action scene practice, sequence builder, quiz.
+3 Video series 1 [theme] - [9] explainer videos, each 2:15-3:15 long: the
+  expert presenter on camera, one sentence per 10 s shot, subtitles; label
+  core vs deeper; one question after a core clip.
+4 [Observation framework] - labelled coloured tiles, sort with reasons, one
+  room scene: a wide view of [place] with 3 people, full body, tap one to see
+  their cue clip; spoken/typed role-play.
+5 Video series 2 [theme] - [9] explainer videos, 2:15-3:15 each, same
+  presenter, linked to Part 4's labels.
+6 [Applied model] - figure explorers, interactive simulation, listen-and-pace
+  with 3 characters on camera, slider placement, 3-choice reflection.
+7 Video series 3 [theme] - [10] explainer videos, 2:10-3:15 each, short core sequence.
+8 Scenario film [scenario] - 8 live-action shots (7-10 s each) with decision
+  pauses and consequence clips; observed vs assumed; optional mistake + repair film.
+9 Live practice - the learner approaches [character] in the wide view of the
+  same place, then talks live (voice or typing) with that same person; writing
+  fallback; debrief on what they actually said.
+10 Review - mind map, two characters side by side with question/consequence/
+  close clips, two final questions, transfer question, Finish module button.
+11 Recap - mind map, portraits of everyone met, Up next, View references,
+  copyright footer.
+
+LIVE-ACTION REALISM (use the scene bible and shot sheets I attach):
+- Every video is photorealistic live-action documentary footage of real-looking
+  people moving and speaking. No cartoon, no illustration, no still with a zoom.
+- Build every video shot by shot, 7-10 s per shot, from my shot sheets. Start
+  every shot from a photoreal first-frame picture of the same place and the same
+  people, so faces, clothes and light never change between shots.
+- Keep each character's look lock word for word in every shot and picture.
+- Speaking shots: one speaker, one line in quotes, lips in sync, voice
+  described (age, gender, accent, tone, pace). The listener's silent
+  reaction is written into the shot.
+- Every shot has its own ambient sound. No music. No text, captions, logos or
+  watermarks in the footage; the player adds the subtitles.
+- Background life in every wide shot: other people in quiet, restrained
+  distress, and other responders working.
+- Restrained, respectful realism: no screaming, no injuries, no blood, no bodies.
+- Tag dramatised footage "Dramatised scenes, not real footage". Content warning
+  and Skip before the opening film.
+
+Rules: male narrator, one short narration per part. Prompt, options,
+feedback and next action visible together without scrolling (split
+screens if needed). Same colour + text label for each category throughout.
+No citations on lesson screens, all in View references. International
+names, women and men in both helper and survivor roles. Realistic,
+natural acute-stress signs, nothing graphic. Most practices are full
+scenes with helper and person together; at most two single-character
+conversations. Rationale after every answer. Copyright notice:
+"© 2026 Ayelet Shmuel, ASH Impact. All rights reserved."
+
+------------------------------------------------------------------------------
+F. SCENE BIBLE (fill in once per module - this is what makes it look real)
+------------------------------------------------------------------------------
+Why: in Demo Indonesia 2, every one of the 61 shots repeats the SAME place
+description, the SAME clothes for each person and the SAME style line, word
+for word. That repetition is what keeps the people and the place consistent
+and real. Vague or changing descriptions are what make people "drift" between
+shots and look generated.
+
+1) THE PLACE (one main setting per module; at most two)
+   Name:        [e.g. roadside after a collision, at dusk]
+   Fixed look:  [walls/ground/objects that appear every time, e.g. "two-lane
+                country road, wet asphalt, a silver hatchback with the
+                passenger door open, an ambulance with lights on 20 m behind,
+                orange cones, a guard rail, fields"]
+   Light:       [e.g. "dusk, cool blue sky with the warm orange flashing light
+                of the ambulance"]
+   Sound bed:   [e.g. "idling engine, distant traffic, radio chatter, wind"]
+   Background life (restrained): [e.g. "a paramedic treating someone on the
+                far side, a police officer talking to a driver, two onlookers
+                behind the cones, one on the phone"]
+   Real-world anchor (optional): [credited real photos of the actual
+                event/place to model the look on]
+   Demo Indonesia 2 example: "same flood-shelter meunasah as the reference (cream
+   plaster walls, woven mats, lanterns, plastic bags of belongings, families
+   on the floor in the background), evening, warm lantern light with cool blue
+   dusk from the door"
+
+2) THE CAST - one "look lock" per person, repeated word for word in every shot
+   [Name] - [role] - [age, build, hair] - [clothes, exact colours] - [the one
+   object they always have] - [their constant body state]
+   Demo Indonesia 2 examples:
+   "Ibu Dewi, the helper (olive-green jilbab, navy vest, ID lanyard, clipboard)"
+   "Ibu Rahmah (maroon jilbab, dark floral dress), holding her small daughter
+    Naura (pink top) in her arms"
+   Your cast:
+   [ ]
+   [ ]
+   [ ]
+   Voice for each speaking person: [age, gender, accent, tone, pace]
+   e.g. "a calm, low, warm, unhurried adult female voice, softly"
+
+3) THE STYLE LINE - pasted at the end of EVERY shot, unchanged
+   "Photorealistic documentary realism, natural [light] light, handheld-
+   steady [or: static camera]. Respectful: no screaming, no injuries, no blood,
+   no bodies. No music. No subtitles, captions, logos or on-screen text of any
+   kind."
+
+4) REALISM LEVERS that made the difference in Demo Indonesia 2
+   - First-frame pictures: each shot starts from a photoreal picture of that
+     moment, made from the same reference picture of the place and people
+     ("keep the same hall, walls, lighting, camera angle and the same person
+     exactly as in the reference; change only ..."). Then the footage moves
+     from there.
+   - Small, specific, physical actions instead of emotions: "her hands keep
+     trembling, she glances at the door", not "she is anxious".
+   - The listener always does something: trembling, holding the child, her
+     shoulders loosen slightly.
+   - Continuity: the next shot starts from the end picture of the previous one.
+     If needed, a movement is filmed in reverse (standing up -> sitting down)
+     so it lands exactly on the next shot.
+   - Short lines. Nobody in shock speaks in paragraphs.
+   - The opening film shows the WIDER event first (the street, the damage, people
+     arriving), so the learner arrives in the place before meeting anyone.
+
+------------------------------------------------------------------------------
+G. SHOT SHEET TEMPLATE (one block per shot)
+------------------------------------------------------------------------------
+SHOT [part].[number]   length: [7-10] s   used in: [Part / step / branch]
+Framing + camera:  [wide / medium two-shot / close], [static / very slow push
+                   in / handheld-steady]
+Who + where:       [look lock of each person in frame, copied from F]
+Action:            [ONE physical action, start to end]
+Speaker + line:    [Name] speaks [language] with a [accent], in a [voice],
+                   lips clearly in sync, and says exactly: "[one line]"
+                   (or: "No dialogue.")
+Listener:          [what the other person does silently]
+Background:        [background life from F]
+Sound:             [sound bed from F + any specific sound]
+Style line:        [paste from F.3]
+Caption (EN):      [subtitle text the player shows]
+
+WORKED EXAMPLE (Scenario B, Shot 8.3):
+SHOT 8.3   length: 10 s   used in: Part 8, after the arrival shot
+Framing + camera:  medium two-shot, static camera, eye level of the seated passenger
+Who + where:       Noa (early 40s, dark shoulder-length hair, grey wool coat,
+                   seatbelt mark on the coat, phone in her hand) sitting
+                   sideways in the open passenger door of the silver hatchback;
+                   Daniel (late 30s, short beard, navy responder jacket with a
+                   plain reflective band, ID lanyard) approaching, two steps away
+Action:            Noa looks up at Daniel, gripping the door frame; her hands
+                   shake visibly, her breathing is fast and shallow
+Speaker + line:    Noa speaks English with a neutral accent, in a tight,
+                   breathless, frightened adult female voice, lips clearly in
+                   sync, and says exactly: "Is he alive? The other driver...
+                   is he alive?"
+Listener:          Daniel stops, lowers himself slightly, palms open, silent
+Background:        a paramedic working at the other car 20 m back, cones, ambulance lights
+Sound:             idling engine, distant radio chatter, wind
+Style line:        Photorealistic documentary realism, natural dusk light,
+                   static camera. Respectful: no screaming, no injuries, no
+                   blood, no bodies. No music. No subtitles, captions, logos or
+                   on-screen text of any kind.
+Caption (EN):      "Is he alive? The other driver... is he alive?"
+
+Copyright: © 2026 Ayelet Shmuel, ASH Impact. All rights reserved.
+
+[END OF FILE]

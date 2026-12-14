@@ -43,7 +43,7 @@ const PROMPT_TEMPLATE = fs.readFileSync(
     __dirname,
     "../backend",
     "samples",
-    "updated_sample_2.txt", // "ASH_Impact_PFA_Interactive_Video_Demo.docx.txt",
+    "ex_realistic_interactive.txt", // "updated_sample_2.txt", // "ASH_Impact_PFA_Interactive_Video_Demo.docx.txt",
   ),
   "utf8",
 );
@@ -132,7 +132,7 @@ app.post("/api/videos", async (req, res) => {
   try {
     console.log("sending prompt to nessa now!");
     console.log("videoPrompt length:", videoPrompt.length);
-    console.log(videoPrompt);
+
     await triggerNesoi({
       workflowId: WORKFLOW_ID,
       secret: WORKFLOW_SECRET,
@@ -259,6 +259,16 @@ app.post("/nessa/library", (req, res) => {
 app.get("/api/library", (req, res) => {
   console.log("library grabbing?");
   res.json(library);
+});
+
+app.post("/api/library/edit", async (req, res) => {
+  try {
+    console.log("attmepting to edit");
+    console.log(req.body);
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: "Failed to trigger edit" });
+  }
 });
 
 const SYSTEM_PROMPT = [

@@ -13,6 +13,7 @@ HOW TO USE THIS FILE
 - Section E at the bottom is a ready-to-paste prompt. Paste it into Nessa with
   your topic and source document, and you'll get a module built the way
   Module 2 ended up after all its review rounds.
+- ALL VIDEO CONTENT SHOULD BE ANIMATED IN A LIVE WAY, SO THE USER FEELS THEY ARE WATCHING AND/OR INTERACTING WITH LIVE CHARACTERS. NO STILL FRAME VIDEOS INSIDE THE MODULE.
 
 ------------------------------------------------------------------------------
 A. GLOBAL SPECIFICATION (applies to the whole module)
