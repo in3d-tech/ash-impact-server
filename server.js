@@ -25,7 +25,24 @@ const jobs = new Map();
 let library = { videos: [], folders: [], updatedAt: null, refreshing: false };
 
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://ash-impact-client-five.vercel.app",
+];
+// app.use(cors({ origin: "http://localhost:5173" }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // allow tools like Postman/curl (no origin) and listed origins
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin ${origin} not allowed by CORS`));
+      }
+    },
+    // credentials: true, // keep this only if you use cookies/sessions
+  }),
+);
 app.use(express.json());
 
 // Shared signed call to Nesoi
