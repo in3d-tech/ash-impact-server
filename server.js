@@ -43,7 +43,7 @@ const PROMPT_TEMPLATE = fs.readFileSync(
     __dirname,
     "../backend",
     "samples",
-    "ex_indonesia_2.txt", // "ex_firefighters.txt", //"ex_realistic_interactive.txt", // "updated_sample_2.txt", // "ASH_Impact_PFA_Interactive_Video_Demo.docx.txt",
+    "ex_firefighters.txt", // "ex_indonesia_2.txt",  //"ex_realistic_interactive.txt", // "updated_sample_2.txt", // "ASH_Impact_PFA_Interactive_Video_Demo.docx.txt",
   ),
   "utf8",
 );
