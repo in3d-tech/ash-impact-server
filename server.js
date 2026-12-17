@@ -25,11 +25,13 @@ const jobs = new Map();
 let library = { videos: [], folders: [], updatedAt: null, refreshing: false };
 
 const app = express();
+
 const allowedOrigins = [
   "http://localhost:5173",
   "https://ash-impact-client-five.vercel.app",
   "https://ash-impact-client-rdvw.vercel.app",
 ];
+
 // app.use(cors({ origin: "http://localhost:5173" }));
 app.use(
   cors({
@@ -49,6 +51,17 @@ app.use(express.json());
 // Shared signed call to Nesoi
 const GATEWAY =
   "https://llm-gateway.nesoi.ai/gateway/api/workflow-triggers/trigger/webhook";
+const DEFAULT_TEMPLATE_FILE = "ex_indonesia_2.txt";
+
+const readSample = (file) =>
+  fs.readFileSync(path.join(samplesDir, file), "utf8");
+
+const DEFAULT_TEMPLATE = readSample(DEFAULT_TEMPLATE_FILE);
+
+// id -> template text, loaded once at startup (fails fast if a file is missing)
+const templatesById = new Map(
+  sampleBasisVideos.map((v) => [v.id, readSample(v.url)]),
+);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -56,10 +69,35 @@ const samplesDir = path.join(__dirname, "samples");
 console.log("exists:", fs.existsSync(samplesDir));
 console.log("files:", fs.readdirSync(samplesDir));
 
+function buildSystemPrompt(template) {
+  return [
+    "You write production prompts for interactive training videos.",
+    "Below is a TEMPLATE showing the structure, level of detail, tone and format a finished prompt must follow.",
+    "Using the user's request, write a complete new prompt in that same format.",
+    "Do not copy the template's scenario or dialogue; only follow its structure.",
+    "Return only the finished prompt text.",
+    "",
+    "=== TEMPLATE ===",
+    template,
+  ].join("\n");
+}
+
 const sampleBasisVideos = [
-  "6b0d479aa8db39d68ba7000f",
-  "6b1f97a70ff94e892717bc74",
-  "6b1140d8dd75ad5db5cd137e",
+  {
+    id: "6b0d479aa8db39d68ba7000f",
+    name: "indonesia2",
+    url: "ex_indonesia_2.txt",
+  },
+  {
+    id: "6b1f97a70ff94e892717bc74",
+    name: "firefighter",
+    url: "ex_firefighters.txt",
+  },
+  {
+    id: "6b1140d8dd75ad5db5cd137e",
+    name: "Module 2 — Stress physiology and regulation",
+    url: "updated_sample_2.txt",
+  },
 ];
 
 const PROMPT_TEMPLATE = fs.readFileSync(
@@ -324,17 +362,37 @@ function finishJob(job, result) {
 }
 
 app.post("/api/prompts", async (req, res) => {
-  console.log("starting to generate prompt");
-  const { topic } = req.body;
+  const { topic, basisVideoId } = req.body;
   if (!topic?.trim()) return res.status(400).json({ error: "topic required" });
+
+  // Only accept ids from our own list, so the client can't pick arbitrary files
+  if (basisVideoId && !templatesById.has(basisVideoId)) {
+    return res.status(400).json({ error: "Unknown basisVideoId" });
+  }
+
+  const template = basisVideoId
+    ? templatesById.get(basisVideoId)
+    : DEFAULT_TEMPLATE;
+  const systemPrompt = buildSystemPrompt(template);
 
   console.log(
     basisVideoId
-      ? `User picked basis video: ${basisVideoId}`
-      : "User skipped, no basis video (null)",
+      ? `Using template for ${basisVideoId}`
+      : "No basis video, using default template",
   );
 
   const request_id = crypto.randomUUID();
+  // console.log("starting to generate prompt");
+  // const { topic } = req.body;
+  // if (!topic?.trim()) return res.status(400).json({ error: "topic required" });
+
+  // console.log(
+  //   basisVideoId
+  //     ? `User picked basis video: ${basisVideoId}`
+  //     : "User skipped, no basis video (null)",
+  // );
+
+  // const request_id = crypto.randomUUID();
   console.log("right before generare prompt");
   const job = {
     status: "pending",
