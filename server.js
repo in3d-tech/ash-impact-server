@@ -28,6 +28,7 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   "https://ash-impact-client-five.vercel.app",
+  "https://ash-impact-client-rdvw.vercel.app",
 ];
 // app.use(cors({ origin: "http://localhost:5173" }));
 app.use(
@@ -54,6 +55,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const samplesDir = path.join(__dirname, "samples");
 console.log("exists:", fs.existsSync(samplesDir));
 console.log("files:", fs.readdirSync(samplesDir));
+
+const sampleBasisVideos = [
+  "6b0d479aa8db39d68ba7000f",
+  "6b1f97a70ff94e892717bc74",
+  "6b1140d8dd75ad5db5cd137e",
+];
 
 const PROMPT_TEMPLATE = fs.readFileSync(
   path.join(
@@ -320,6 +327,12 @@ app.post("/api/prompts", async (req, res) => {
   console.log("starting to generate prompt");
   const { topic } = req.body;
   if (!topic?.trim()) return res.status(400).json({ error: "topic required" });
+
+  console.log(
+    basisVideoId
+      ? `User picked basis video: ${basisVideoId}`
+      : "User skipped, no basis video (null)",
+  );
 
   const request_id = crypto.randomUUID();
   console.log("right before generare prompt");
