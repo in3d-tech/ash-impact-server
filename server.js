@@ -32,6 +32,24 @@ const allowedOrigins = [
   "https://ash-impact-client-rdvw.vercel.app",
 ];
 
+const sampleBasisVideos = [
+  {
+    id: "6b0d479aa8db39d68ba7000f",
+    name: "indonesia2",
+    url: "ex_indonesia_2.txt",
+  },
+  {
+    id: "6b1f97a70ff94e892717bc74",
+    name: "firefighter",
+    url: "ex_firefighters.txt",
+  },
+  {
+    id: "6b1140d8dd75ad5db5cd137e",
+    name: "Module 2 — Stress physiology and regulation",
+    url: "updated_sample_2.txt",
+  },
+];
+
 // app.use(cors({ origin: "http://localhost:5173" }));
 app.use(
   cors({
@@ -53,6 +71,12 @@ const GATEWAY =
   "https://llm-gateway.nesoi.ai/gateway/api/workflow-triggers/trigger/webhook";
 const DEFAULT_TEMPLATE_FILE = "ex_indonesia_2.txt";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const samplesDir = path.join(__dirname, "samples");
+
+console.log("exists:", fs.existsSync(samplesDir));
+console.log("files:", fs.readdirSync(samplesDir));
+
 const readSample = (file) =>
   fs.readFileSync(path.join(samplesDir, file), "utf8");
 
@@ -62,12 +86,6 @@ const DEFAULT_TEMPLATE = readSample(DEFAULT_TEMPLATE_FILE);
 const templatesById = new Map(
   sampleBasisVideos.map((v) => [v.id, readSample(v.url)]),
 );
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-const samplesDir = path.join(__dirname, "samples");
-console.log("exists:", fs.existsSync(samplesDir));
-console.log("files:", fs.readdirSync(samplesDir));
 
 function buildSystemPrompt(template) {
   return [
@@ -81,24 +99,6 @@ function buildSystemPrompt(template) {
     template,
   ].join("\n");
 }
-
-const sampleBasisVideos = [
-  {
-    id: "6b0d479aa8db39d68ba7000f",
-    name: "indonesia2",
-    url: "ex_indonesia_2.txt",
-  },
-  {
-    id: "6b1f97a70ff94e892717bc74",
-    name: "firefighter",
-    url: "ex_firefighters.txt",
-  },
-  {
-    id: "6b1140d8dd75ad5db5cd137e",
-    name: "Module 2 — Stress physiology and regulation",
-    url: "updated_sample_2.txt",
-  },
-];
 
 const PROMPT_TEMPLATE = fs.readFileSync(
   path.join(
