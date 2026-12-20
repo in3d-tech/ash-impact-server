@@ -1,0 +1,9 @@
+import mongoose from "mongoose";
+
+export async function connectDb() {
+  if (!process.env.MONGODB_URI) throw new Error("Missing MONGODB_URI in .env");
+  await mongoose.connect(process.env.MONGODB_URI, {
+    dbName: process.env.MONGODB_DB || "lms",
+  });
+  console.log(`MongoDB connected (db: ${mongoose.connection.name})`);
+}

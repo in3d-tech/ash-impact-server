@@ -6,12 +6,21 @@ import path from "path";
 import { fileURLToPath } from "url";
 import "dotenv/config";
 import { AzureOpenAI } from "openai";
+import { connectDb } from "./db.js";
+import authRoutes from "./auth/routes.js";
+import shopRoutes from "./auth/shopRoutes.js";
+import courseRoutes from "./courses/routes.js";
+import { Course } from "./courses/Course.js";
+// To lock a route to logged-in users / admins:  app.post("/x", requireAuth, requireAdmin, handler)
+import { requireAuth, requireAdmin } from "./auth/middleware.js";
 
 for (const k of [
   "WORKFLOW_ID",
   "WORKFLOW_SECRET",
   "PUBLIC_URL",
   "CALLBACK_TOKEN",
+  "MONGODB_URI",
+  "JWT_SECRET",
 ]) {
   if (!process.env[k]) {
     console.error(`Missing ${k} in .env`);
@@ -25,6 +34,7 @@ const jobs = new Map();
 let library = { videos: [], folders: [], updatedAt: null, refreshing: false };
 
 const app = express();
+app.set("trust proxy", 1); // real client IPs behind your host's proxy (used by the login rate limit)
 
 const allowedOrigins = [
   "http://localhost:5173",
@@ -65,6 +75,13 @@ app.use(
   }),
 );
 app.use(express.json());
+
+// ---- Auth: /api/auth/signup, /login, /google, /me and /api/admin/users ----
+app.use("/api", authRoutes);
+// ---- Likes, cart, purchased: /api/me/shop, /api/me/likes, /api/me/cart/*, /api/me/checkout ----
+app.use("/api", shopRoutes);
+// ---- Generated courses: GET /api/courses?status=pending (admins only) ----
+app.use("/api", courseRoutes);
 
 // Shared signed call to Nesoi
 const GATEWAY =
@@ -166,7 +183,7 @@ async function refreshLibrary() {
 }
 
 // ---- Create flow ----
-app.post("/api/videos", async (req, res) => {
+app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
   const { topic, prompt } = req.body; // <- add prompt
   if (!topic?.trim() && !prompt?.trim()) {
     return res.status(400).json({ error: "topic or prompt required" });
@@ -175,6 +192,25 @@ app.post("/api/videos", async (req, res) => {
   const FOLDER = { name: "Jeremy_tests", id: "6b0bf2f145a3c3dc47af888e" };
 
   const request_id = crypto.randomUUID();
+
+  // Record the course before triggering Nessa, so its callback always finds it
+  let course;
+  try {
+    course = await Course.create({
+      requestId: request_id,
+      topic: topic?.trim() ?? "",
+      prompt: prompt?.trim() ?? "",
+      createdBy: req.user.email,
+      createdById: req.user._id,
+      status: "pending",
+    });
+  } catch (err) {
+    console.error("Could not save course:", err);
+    return res
+      .status(500)
+      .json({ error: "Could not save the course. Please try again." });
+  }
+
   jobs.set(request_id, { status: "pending", result: null, clients: new Set() });
 
   // Use the generated script if we have one, otherwise fall back to the topic
@@ -206,18 +242,58 @@ app.post("/api/videos", async (req, res) => {
       },
     });
     console.log("something miight have been sent back to the client");
-    res.json({ jobId: request_id });
+    res.json({ jobId: request_id, courseId: course._id.toString() });
   } catch (err) {
     jobs.delete(request_id);
     console.error(err);
+    // Nessa never got it, so it will never call back: mark it failed now
+    await Course.updateOne(
+      { _id: course._id },
+      {
+        status: "failed",
+        error: "Failed to trigger workflow",
+        completedAt: new Date(),
+      },
+    ).catch((e) => console.error("Could not mark course failed:", e));
     res.status(502).json({ error: "Failed to trigger workflow" });
   }
 });
 
-app.post("/nessa/result", (req, res) => {
+app.post("/nessa/result", async (req, res) => {
   console.log("Nessa callback:", JSON.stringify(req.body, null, 2));
   res.sendStatus(200);
   const evt = req.body;
+
+  // Update the course document first. It lives in Mongo, so this still works
+  // after a server restart, when the in-memory `jobs` entry below is gone.
+  if (evt?.request_id) {
+    const ok = evt.status === "completed";
+    try {
+      const updated = await Course.findOneAndUpdate(
+        { requestId: evt.request_id },
+        ok
+          ? {
+              status: "succeeded",
+              completedAt: new Date(),
+              video: {
+                id: evt.video?.id ?? undefined,
+                title: evt.video?.title,
+                playUrl: evt.video?.play_url,
+                editUrl: evt.video?.edit_url,
+              },
+            }
+          : {
+              status: "failed",
+              completedAt: new Date(),
+              error: String(evt.error ?? "Video generation failed"),
+            },
+      );
+      if (!updated) console.warn("No course for request_id:", evt.request_id);
+    } catch (err) {
+      console.error("Could not update course:", err);
+    }
+  }
+
   const job = jobs.get(evt.request_id);
   if (!job) return console.warn("Unknown request_id:", evt.request_id);
 
@@ -361,7 +437,7 @@ function finishJob(job, result) {
   );
 }
 
-app.post("/api/prompts", async (req, res) => {
+app.post("/api/prompts", requireAuth, requireAdmin, async (req, res) => {
   const { topic, basisVideoId } = req.body;
   if (!topic?.trim()) return res.status(400).json({ error: "topic required" });
 
@@ -409,7 +485,7 @@ app.post("/api/prompts", async (req, res) => {
       const stream = await azure.chat.completions.create({
         model: process.env.AZURE_OPENAI_DEPLOYMENT,
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: systemPrompt }, // was SYSTEM_PROMPT, which ignored basisVideoId
           { role: "user", content: topic },
         ],
         max_tokens: 4000,
@@ -450,9 +526,19 @@ app.post("/api/prompts", async (req, res) => {
   })();
 });
 
-app.listen(3000, () => {
-  console.log("Listening on 3000");
-  refreshLibrary().catch((e) =>
-    console.error("Initial library refresh failed:", e.message),
-  ); // fills the cache after restarts
-});
+connectDb()
+  .then(() => {
+    app.listen(3000, () => {
+      console.log("Listening on 3000");
+      refreshLibrary().catch((e) =>
+        console.error("Initial library refresh failed:", e.message),
+      ); // fills the cache after restarts
+    });
+  })
+  .catch((err) => {
+    console.error("Could not connect to MongoDB:", err.message);
+    console.error(
+      "Check MONGODB_URI, and that this server's IP is allowed under Atlas → Network Access.",
+    );
+    process.exit(1);
+  });
