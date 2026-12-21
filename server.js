@@ -182,15 +182,14 @@ async function refreshLibrary() {
   );
 }
 
-// ---- Create flow ----
-app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
-  const { topic, prompt } = req.body; // <- add prompt
-  if (!topic?.trim() && !prompt?.trim()) {
-    return res.status(400).json({ error: "topic or prompt required" });
-  }
+const FOLDER = { name: "Jeremy_tests", id: "6b0bf2f145a3c3dc47af888e" };
 
-  const FOLDER = { name: "Jeremy_tests", id: "6b0bf2f145a3c3dc47af888e" };
-
+/**
+ * Shared by "create" and "edit": records a pending Course (so it shows in
+ * Pending courses and the /nessa/result callback can find it), then sends
+ * the prompt to Nessa. Writes the HTTP response itself.
+ */
+async function startNessaJob({ req, res, topic, prompt, videoPrompt }) {
   const request_id = crypto.randomUUID();
 
   // Record the course before triggering Nessa, so its callback always finds it
@@ -198,8 +197,8 @@ app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
   try {
     course = await Course.create({
       requestId: request_id,
-      topic: topic?.trim() ?? "",
-      prompt: prompt?.trim() ?? "",
+      topic,
+      prompt,
       createdBy: req.user.email,
       createdById: req.user._id,
       status: "pending",
@@ -213,19 +212,6 @@ app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
 
   jobs.set(request_id, { status: "pending", result: null, clients: new Set() });
 
-  // Use the generated script if we have one, otherwise fall back to the topic
-  // const videoPrompt = prompt?.trim()
-  //   ? `Create a new interactive video from the following production script:\n\n${prompt.trim()}`
-  //   : `Create a new interactive video about: ${topic}`;
-
-  const base = prompt?.trim()
-    ? `Create a new interactive video from the following production script:\n\n${prompt.trim()}`
-    : `Create a new interactive video about: ${topic}`;
-
-  const videoPrompt =
-    `${base}\n\nWhen it's published, place the video in the dashboard folder ` +
-    `"${FOLDER.name}" (folder_id ${FOLDER.id}) and include the folder in the result.`;
-
   try {
     console.log("sending prompt to nessa now!");
     console.log("videoPrompt length:", videoPrompt.length);
@@ -234,14 +220,13 @@ app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
       workflowId: WORKFLOW_ID,
       secret: WORKFLOW_SECRET,
       payload: {
-        mode: "create_video",
+        mode: "create_video", // same Nessa workflow for edits; the prompt says what to do
         prompt: videoPrompt,
         callback_url: `${PUBLIC_URL}/nessa/result`,
         request_id,
         nonce: crypto.randomUUID(),
       },
     });
-    console.log("something miight have been sent back to the client");
     res.json({ jobId: request_id, courseId: course._id.toString() });
   } catch (err) {
     jobs.delete(request_id);
@@ -257,6 +242,69 @@ app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
     ).catch((e) => console.error("Could not mark course failed:", e));
     res.status(502).json({ error: "Failed to trigger workflow" });
   }
+}
+
+// ---- Create flow ----
+app.post("/api/videos", requireAuth, requireAdmin, async (req, res) => {
+  const { topic, prompt } = req.body;
+  if (!topic?.trim() && !prompt?.trim()) {
+    return res.status(400).json({ error: "topic or prompt required" });
+  }
+
+  // Use the generated script if we have one, otherwise fall back to the topic
+  const base = prompt?.trim()
+    ? `Create a new interactive video from the following production script:\n\n${prompt.trim()}`
+    : `Create a new interactive video about: ${topic}`;
+
+  const videoPrompt =
+    `${base}\n\nWhen it's published, place the video in the dashboard folder ` +
+    `"${FOLDER.name}" (folder_id ${FOLDER.id}) and include the folder in the result.`;
+
+  await startNessaJob({
+    req,
+    res,
+    topic: topic?.trim() ?? "",
+    prompt: prompt?.trim() ?? "",
+    videoPrompt,
+  });
+});
+
+// ---- Edit flow ----
+// Body: { videoId, edit, title? }. Sends "I am looking to edit this video: <id>: <edit>"
+// to Nessa and lists it under Pending courses until the callback arrives.
+app.post("/api/library/edit", requireAuth, requireAdmin, async (req, res) => {
+  const { videoId, edit, title } = req.body ?? {};
+  if (typeof videoId !== "string" || !videoId.trim()) {
+    return res.status(400).json({ error: "videoId required" });
+  }
+  const editText = typeof edit === "string" ? edit.trim() : "";
+  const newTitle = typeof title === "string" ? title.trim() : "";
+
+  const video = library.videos.find((v) => v.id === videoId);
+  const renaming = !!newTitle && newTitle !== (video?.title ?? "");
+  if (!editText && !renaming) {
+    return res
+      .status(400)
+      .json({ error: "Describe the changes you'd like, or change the title" });
+  }
+
+  const instructions = [
+    editText,
+    renaming ? `Also rename the video to "${newTitle}".` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  const videoPrompt = `I am looking to edit this video: ${videoId}: ${instructions}`;
+
+  await startNessaJob({
+    req,
+    res,
+    // Shown as the row name in Pending courses
+    topic: `Edit: ${video?.title || newTitle || videoId}`,
+    prompt: instructions,
+    videoPrompt,
+  });
 });
 
 app.post("/nessa/result", async (req, res) => {
@@ -396,16 +444,6 @@ app.post("/nessa/library", (req, res) => {
 app.get("/api/library", (req, res) => {
   console.log("library grabbing?");
   res.json(library);
-});
-
-app.post("/api/library/edit", async (req, res) => {
-  try {
-    console.log("attmepting to edit");
-    console.log(req.body);
-  } catch (err) {
-    console.error(err);
-    res.status(502).json({ error: "Failed to trigger edit" });
-  }
 });
 
 const SYSTEM_PROMPT = [
