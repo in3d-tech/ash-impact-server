@@ -234,6 +234,86 @@ router.get(
   }),
 );
 
+// GET /api/admin/course-stats  -> for the Statistics page
+// One row per course that has been bought, liked or put in a cart:
+// { courses: [{ key, purchases, revenue, likes, inCarts, lastPurchasedAt, monthly }] }
+router.get(
+  "/admin/course-stats",
+  requireAuth,
+  requireAdmin,
+  wrap(async (_req, res) => {
+    // First day of the month, 5 months ago (UTC): the chart shows 6 months
+    const now = new Date();
+    const since = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1),
+    );
+
+    const [bought, monthly, liked, inCart] = await Promise.all([
+      User.aggregate([
+        { $unwind: "$courses" },
+        {
+          $group: {
+            _id: "$courses.key",
+            purchases: { $sum: 1 },
+            revenue: { $sum: "$courses.price" },
+            lastPurchasedAt: { $max: "$courses.purchasedAt" },
+          },
+        },
+      ]),
+      User.aggregate([
+        { $unwind: "$courses" },
+        { $match: { "courses.purchasedAt": { $gte: since } } },
+        {
+          $group: {
+            _id: {
+              key: "$courses.key",
+              month: {
+                $dateToString: {
+                  format: "%Y-%m",
+                  date: "$courses.purchasedAt",
+                },
+              },
+            },
+            count: { $sum: 1 },
+          },
+        },
+      ]),
+      User.aggregate([
+        { $unwind: "$likes" },
+        { $group: { _id: "$likes", count: { $sum: 1 } } },
+      ]),
+      User.aggregate([
+        { $unwind: "$cart" },
+        { $group: { _id: "$cart.key", count: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const rows = new Map();
+    const row = (key) => {
+      if (!rows.has(key)) {
+        rows.set(key, {
+          key,
+          purchases: 0,
+          revenue: 0,
+          likes: 0,
+          inCarts: 0,
+          lastPurchasedAt: null,
+          monthly: {},
+        });
+      }
+      return rows.get(key);
+    };
+    for (const { _id, purchases, revenue, lastPurchasedAt } of bought) {
+      Object.assign(row(_id), { purchases, revenue, lastPurchasedAt });
+    }
+    for (const m of monthly) row(m._id.key).monthly[m._id.month] = m.count;
+    for (const l of liked) row(l._id).likes = l.count;
+    for (const c of inCart) row(c._id).inCarts = c.count;
+
+    res.json({ courses: [...rows.values()] });
+  }),
+);
+
 // PATCH /api/admin/users/:id  { role: "admin" | "user" }
 router.patch(
   "/admin/users/:id",

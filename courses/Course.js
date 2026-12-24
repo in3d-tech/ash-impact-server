@@ -11,7 +11,7 @@ const courseSchema = new mongoose.Schema(
     prompt: { type: String, default: "" }, // the full script that was sent (kept for retries/debugging)
 
     createdBy: { type: String, required: true, lowercase: true, trim: true }, // admin's email
-    createdById: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    createdById: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true },
 
     status: {
       type: String,
@@ -34,6 +34,16 @@ const courseSchema = new mongoose.Schema(
 );
 
 export const Course = mongoose.model("Course", courseSchema);
+
+/** A course as a notification for the admin who created or edited it. */
+export function toNotification(c) {
+  return {
+    id: c._id.toString(),
+    title: c.topic || c.video?.title || "",
+    status: c.status,
+    at: c.completedAt ?? c.createdAt, // moves forward when it finishes, so it's unread again
+  };
+}
 
 /** What the client gets back. Leaves out the (long) prompt. */
 export function toPublicCourse(c) {
