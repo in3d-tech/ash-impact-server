@@ -11,6 +11,8 @@ import authRoutes from "./auth/routes.js";
 import shopRoutes from "./auth/shopRoutes.js";
 import courseRoutes from "./courses/routes.js";
 import { Course } from "./courses/Course.js";
+import { syncSandboxCatalog } from "./payments/catalog.js";
+import { paddleWebhook } from "./payments/webhook.js";
 // To lock a route to logged-in users / admins:  app.post("/x", requireAuth, requireAdmin, handler)
 import { requireAuth, requireAdmin } from "./auth/middleware.js";
 
@@ -74,6 +76,14 @@ app.use(
     // credentials: true, // keep this only if you use cookies/sessions
   }),
 );
+
+// ---- Paddle payments. Must stay above express.json(): the signature needs the raw body ----
+app.post(
+  "/webhooks/paddle",
+  express.raw({ type: "application/json" }),
+  paddleWebhook,
+);
+
 app.use(express.json());
 
 // ---- Auth: /api/auth/signup, /login, /google, /me and /api/admin/users ----
@@ -403,7 +413,7 @@ app.get("/api/videos/:jobId/events", (req, res) => {
 });
 
 // ---- Library flow ----
-app.post("/api/library/refresh", async (req, res) => {
+app.post("/api/library/refresh", requireAuth, async (req, res) => {
   try {
     console.log("attmepting to refresh");
     await refreshLibrary();
@@ -434,6 +444,7 @@ app.post("/nessa/library", (req, res) => {
       lastError: null,
     };
     console.log(`Library updated: ${library.videos.length} videos`);
+    syncSandboxCatalog(library.videos); // sandbox only: gives new videos a test price
   } else {
     library.refreshing = false;
     library.lastError = evt?.error ?? "Unexpected response from Nesoi";
@@ -441,9 +452,27 @@ app.post("/nessa/library", (req, res) => {
   }
 });
 
-app.get("/api/library", (req, res) => {
-  console.log("library grabbing?");
-  res.json(library);
+// Video links only go to admins and to people who own the course
+app.get("/api/library", requireAuth, (req, res) => {
+  const isAdmin = req.user.role === "admin";
+  const owned = new Set(req.user.courses.map((c) => c.key));
+  res.json({
+    ...library,
+    videos: library.videos.map((v) =>
+      isAdmin || owned.has(v.id)
+        ? v
+        : {
+            id: v.id,
+            title: v.title,
+            status: v.status,
+            thumbnail_url: v.thumbnail_url,
+            folder_id: v.folder_id,
+            folderName: v.folderName,
+            url: null,
+            playUrl: null,
+          },
+    ),
+  });
 });
 
 const SYSTEM_PROMPT = [
