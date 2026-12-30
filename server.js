@@ -11,6 +11,7 @@ import authRoutes from "./auth/routes.js";
 import shopRoutes from "./auth/shopRoutes.js";
 import courseRoutes from "./courses/routes.js";
 import { Course } from "./courses/Course.js";
+import progressRoutes from "./progress/progressRoutes.js";
 import { syncSandboxCatalog } from "./payments/catalog.js";
 import { paddleWebhook } from "./payments/webhook.js";
 // To lock a route to logged-in users / admins:  app.post("/x", requireAuth, requireAdmin, handler)
@@ -42,6 +43,8 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://ash-impact-client-five.vercel.app",
   "https://ash-impact-client-rdvw.vercel.app",
+  "https://www.ashimpact.org",
+  "https://www.ashimpactresilience.com",
 ];
 
 const sampleBasisVideos = [
@@ -83,6 +86,10 @@ app.post(
   express.raw({ type: "application/json" }),
   paddleWebhook,
 );
+
+// ---- Video progress: /api/progress. Above express.json() because saved answers can
+// exceed its 100kb limit; the save route has its own, larger one ----
+app.use("/api", progressRoutes);
 
 app.use(express.json());
 
